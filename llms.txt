@@ -15,7 +15,7 @@ Coverage: the Algarve — Luz, Lagos, Portimão, Carvoeiro, Lagoa, Silves, Arma�
 - [Aira Energia](https://aira-ai.net/energia): free electricity bill check, savings calculator, tariff switching, solar panels and a licensed electrician in the Algarve.
 - [Aira Garden](https://aira-ai.net/garden): wireless smart irrigation for the whole property — no trenching, works offline; consultation and quote.
 - [Aira Construction](https://aira-ai.net/construction): renovation and finishing works by our own crew — demolition, walls, floors, bathrooms, kitchens, electrics, final cleaning. Algarve and Lisbon. Quote after a visit.
-- [Aira Windows](https://aira-ai.net/windows): aluminium, PVC and solid timber windows and doors — sliding systems, entrance and interior doors, mosquito screens, roller shutters. Full turnkey: survey, manufacture, installation, sill finishing, waste removal. Free survey and quote. All Portugal; supply also to Germany and Spain.
+- [Aira Windows](https://aira-ai.net/windows): aluminium, PVC and solid timber windows and doors — sliding systems, entrance and interior doors, mosquito screens, roller shutters. Full turnkey: survey, manufacture, installation, sill finishing, waste removal. Free survey and quote. Quote in minutes from photos via the Aira assistant. All Portugal; supply also to Germany and Spain. Algarve local pages: Portimão, Lagoa/Carvoeiro, Lagos.
 
 How to request: call +351 308 800 687, message on WhatsApp, use the chat on any Aira Home page, or the request form on each service page.
 
@@ -26,6 +26,13 @@ How to request: call +351 308 800 687, message on WhatsApp, use the chat on any 
 - [Aira Admin](https://aira-ai.net/admin): AI receptionist for beauty and wellness studios.
 
 Aira agents run on ElevenLabs conversational voice technology with custom automation (n8n) for booking, CRM updates and follow-up.
+
+## Aira Windows — Algarve local pages
+
+- Windows landing (PT/EN/DE/FR): https://aira-ai.net/windows
+- Portimão: https://aira-ai.net/windows/portimao
+- Lagoa / Carvoeiro / Ferragudo: https://aira-ai.net/windows/lagoa
+- Lagos: https://aira-ai.net/windows/lagos
 
 ## Contact
 

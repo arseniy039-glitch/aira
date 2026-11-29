@@ -149,6 +149,10 @@ nav.scrolled{background:rgba(244,241,236,0.96);border-bottom-color:var(--line);b
 @media(max-width:980px){.how-grid{grid-template-columns:repeat(2,1fr);gap:2rem;}}
 @media(max-width:560px){.how-grid{grid-template-columns:1fr;}}
 
+.est-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem;}
+.est-grid .how-step{border-top:2px solid var(--steel);padding-top:1.1rem;}
+@media(max-width:760px){.est-grid{grid-template-columns:1fr;}}
+
 /* ── GEO ── */
 .geo-box{background:var(--surface);border:1px solid var(--line-strong);border-radius:calc(var(--radius)*1.5);padding:2rem 1.8rem;margin-top:2.5rem;}
 .geo-title{font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;}
@@ -276,6 +280,20 @@ footer{padding:3rem 1.75rem 2.5rem;border-top:1px solid var(--line);background:v
     <span class="hero-stat" data-i18n="hero_stat_1">Chave na mão</span>
     <span class="hero-stat" data-i18n="hero_stat_2">Portugal inteiro</span>
     <span class="hero-stat" data-i18n="hero_stat_3">PT · EN · DE · FR</span>
+  </div>
+</section>
+
+<!-- ══════════════════════ ESTIMATE (offer: quote in minutes) ══════════════════════ -->
+<section id="estimate" class="section">
+  <div class="section-inner">
+    <span class="eyebrow" data-i18n="est_eyebrow">Orçamento rápido</span>
+    <h2 data-i18n="est_title">Estimativa em minutos, não em dias</h2>
+    <p class="section-lead" data-i18n="est_lead">Envie fotos e medidas pelo assistente da página ou pelo formulário — damos-lhe uma estimativa inicial rapidamente. Um técnico confirma e a medição no local é gratuita.</p>
+    <div class="est-grid">
+      <div class="how-step reveal"><div class="how-num">01</div><div class="how-title" data-i18n="est_1_title">Envie foto e medidas</div><div class="how-desc" data-i18n="est_1_desc">Fotografe as janelas ou portas e indique as medidas aproximadas — pelo assistente de chat da página ou pelo formulário.</div></div>
+      <div class="how-step reveal"><div class="how-num">02</div><div class="how-title" data-i18n="est_2_title">Recebe uma estimativa inicial</div><div class="how-desc" data-i18n="est_2_desc">Damos-lhe rapidamente uma primeira ideia do âmbito e das opções de material — alumínio, PVC ou madeira — sem esperar dias por uma visita.</div></div>
+      <div class="how-step reveal"><div class="how-num">03</div><div class="how-title" data-i18n="est_3_title">Um técnico confirma</div><div class="how-desc" data-i18n="est_3_desc">A estimativa é validada por uma pessoa e, se avançar, agendamos a medição final gratuita. Sem compromisso.</div></div>
+    </div>
   </div>
 </section>
 
@@ -630,6 +648,12 @@ pt:{
   hero_sub:'Substituição de janelas antigas: desmontagem, fornecimento, instalação, acabamento de ombreiras, vedação e remoção de entulho — tudo numa única empresa.',
   hero_cta_form:'Medição gratuita',hero_cta_how:'Ver como funciona',
   hero_stat_1:'Chave na mão',hero_stat_2:'Portugal inteiro',hero_stat_3:'PT · EN · DE · FR',
+  est_eyebrow:'Orçamento rápido',
+  est_title:'Estimativa em minutos, não em dias',
+  est_lead:'Envie fotos e medidas pelo assistente da página ou pelo formulário — damos-lhe uma estimativa inicial rapidamente. Um técnico confirma e a medição no local é gratuita.',
+  est_1_title:'Envie foto e medidas',est_1_desc:'Fotografe as janelas ou portas e indique as medidas aproximadas — pelo assistente de chat da página ou pelo formulário.',
+  est_2_title:'Recebe uma estimativa inicial',est_2_desc:'Damos-lhe rapidamente uma primeira ideia do âmbito e das opções de material — alumínio, PVC ou madeira — sem esperar dias por uma visita.',
+  est_3_title:'Um técnico confirma',est_3_desc:'A estimativa é validada por uma pessoa e, se avançar, agendamos a medição final gratuita. Sem compromisso.',
   prod_eyebrow:'O que fornecemos',
   prod_title:'Janelas, portas e sistemas — alumínio, PVC ou madeira',
   prod_lead:'Perfis de líderes mundiais do setor.',
@@ -699,6 +723,12 @@ en:{
   hero_sub:'Complete window replacement: removal of the old frames, supply, installation, sill finishing, sealing and waste removal — all with one company.',
   hero_cta_form:'Free survey',hero_cta_how:'How it works',
   hero_stat_1:'Fully fitted',hero_stat_2:'All of Portugal',hero_stat_3:'PT · EN · DE · FR',
+  est_eyebrow:'Fast quote',
+  est_title:'An estimate in minutes, not days',
+  est_lead:'Send photos and measurements through the page assistant or the form — we give you an initial estimate quickly. A technician confirms, and the on-site survey is free.',
+  est_1_title:'Send a photo & measurements',est_1_desc:'Photograph the windows or doors and give rough measurements — through the page chat assistant or the form.',
+  est_2_title:'Get an initial estimate',est_2_desc:'We quickly give you a first idea of the scope and material options — aluminium, PVC or timber — without waiting days for a visit.',
+  est_3_title:'A technician confirms',est_3_desc:'The estimate is validated by a person and, if you go ahead, we book the free final survey. No commitment.',
   prod_eyebrow:'What we supply',
   prod_title:'Windows, doors and systems — aluminium, PVC or timber',
   prod_lead:'Profiles from world-leading manufacturers.',
@@ -768,6 +798,12 @@ de:{
   hero_sub:'Kompletter Fenstertausch: Ausbau der alten Rahmen, Lieferung, Montage, Laibungsanschluss, Abdichtung und Entsorgung — alles aus einer Hand.',
   hero_cta_form:'Kostenloses Aufmaß',hero_cta_how:'Wie es funktioniert',
   hero_stat_1:'Schlüsselfertig',hero_stat_2:'Ganz Portugal',hero_stat_3:'PT · EN · DE · FR',
+  est_eyebrow:'Schnelles Angebot',
+  est_title:'Eine Schätzung in Minuten, nicht in Tagen',
+  est_lead:'Senden Sie Fotos und Maße über den Seiten-Assistenten oder das Formular — wir geben Ihnen schnell eine erste Schätzung. Ein Techniker bestätigt, und das Aufmaß vor Ort ist kostenlos.',
+  est_1_title:'Foto & Maße senden',est_1_desc:'Fotografieren Sie die Fenster oder Türen und geben Sie ungefähre Maße an — über den Chat-Assistenten der Seite oder das Formular.',
+  est_2_title:'Erste Schätzung erhalten',est_2_desc:'Wir geben Ihnen schnell eine erste Vorstellung von Umfang und Materialoptionen — Aluminium, PVC oder Holz — ohne tagelang auf einen Besuch zu warten.',
+  est_3_title:'Ein Techniker bestätigt',est_3_desc:'Die Schätzung wird von einer Person geprüft und, wenn Sie fortfahren, vereinbaren wir das kostenlose Aufmaß. Unverbindlich.',
   prod_eyebrow:'Was wir liefern',
   prod_title:'Fenster, Türen und Systeme — Aluminium, PVC oder Holz',
   prod_lead:'Profile von weltführenden Herstellern.',
@@ -837,6 +873,12 @@ fr:{
   hero_sub:'Remplacement complet de fenêtres anciennes : dépose, fourniture, pose, finition des ébrasements, étanchéité et évacuation des gravats — tout avec une seule entreprise.',
   hero_cta_form:'Prise de mesures gratuite',hero_cta_how:'Comment ça marche',
   hero_stat_1:'Clé en main',hero_stat_2:'Tout le Portugal',hero_stat_3:'PT · EN · DE · FR',
+  est_eyebrow:'Devis rapide',
+  est_title:'Une estimation en minutes, pas en jours',
+  est_lead:'Envoyez photos et mesures via l\'assistant de la page ou le formulaire — nous vous donnons rapidement une estimation initiale. Un technicien confirme, et la prise de mesures sur place est gratuite.',
+  est_1_title:'Envoyez photo et mesures',est_1_desc:'Photographiez les fenêtres ou portes et indiquez des mesures approximatives — via l\'assistant de chat de la page ou le formulaire.',
+  est_2_title:'Recevez une estimation initiale',est_2_desc:'Nous vous donnons rapidement une première idée de l\'ampleur et des options de matériau — aluminium, PVC ou bois — sans attendre des jours une visite.',
+  est_3_title:'Un technicien confirme',est_3_desc:'L\'estimation est validée par une personne et, si vous continuez, nous planifions la prise de mesures finale gratuite. Sans engagement.',
   prod_eyebrow:'Ce que nous fournissons',
   prod_title:'Fenêtres, portes et systèmes — aluminium, PVC ou bois',
   prod_lead:'Profilés des leaders mondiaux du secteur.',
