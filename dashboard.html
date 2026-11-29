@@ -595,7 +595,7 @@ function dlClass(t){
   if(t.deadline<=wk.toISOString().slice(0,10))return'wk';
   return'no';
 }
-let BV={mode:'board',q:'',ovd:false,done:false};
+let BV={mode:'board',q:'',ovd:false,done:false},QD=[];
 try{const m=localStorage.getItem('hubBoardMode');if(m==='board'||m==='tree')BV.mode=m;BV.done=localStorage.getItem('hubBoardDone')==='1';}catch(e){}
 function bvSet(mode){BV.mode=mode;try{localStorage.setItem('hubBoardMode',mode);}catch(e){}
   $('bv-board').classList.toggle('on',mode==='board');$('bv-tree').classList.toggle('on',mode==='tree');renderBoard();}
@@ -629,11 +629,21 @@ function bdCard(t){
     <div class="bd-dl ${c==='ov'?'ov':''}">${t.deadline?dl(t.deadline):'без срока'}</div>
   </div>`;
 }
+function bdQuoteCard(q){
+  const c=dlClass({deadline:q.next_date});
+  const amt=(q.amount_eur||0)>0?`€${q.amount_eur} · `:'';
+  return`<div class="bd-card ${c}">
+    <span class="bd-nm">${esc(q.client||'—')}</span>
+    <div class="bd-dl ${c==='ov'?'ov':''}">${amt}${esc(q.status||'')}${q.next_date?' · '+dl(q.next_date):''}</div>
+    ${q.next_action?`<div style="color:var(--dim);font-size:.68rem;margin-top:2px">${esc(q.next_action)}</div>`:''}
+  </div>`;
+}
 function bdRenderBoard(g){
+  const qcol=QD.length?`<div class="bcol"><div class="bctitle">💼 Клиенты и сметы · ${QD.length}</div>${QD.map(bdQuoteCard).join('')}</div>`:'';
   $('bdwrap').innerHTML=`<div class="bcols">${BIZ_ORDER.map(b=>{
     const ts=g[b].tasks.slice().sort(bdSort);
     return`<div class="bcol"><div class="bctitle">${esc(b)} · ${ts.length}</div>${ts.map(bdCard).join('')||'<div style="color:var(--dim);font-size:.72rem">—</div>'}</div>`;
-  }).join('')}</div>`;
+  }).join('')+qcol}</div>`;
 }
 function bdRenderTree(g){
   $('bdwrap').innerHTML=BIZ_ORDER.map(b=>{
@@ -670,6 +680,7 @@ async function load(){
   try{
     const d=await fetchHub();
     HD=d; BD={generated_at:d.generated_at,tasks:d.tasks||[]};
+    try{const qr=await fetch('/dashboard/api/quotes');QD=qr.ok?((await qr.json()).quotes||[]):[];}catch(e){QD=[];}
     renderToday();renderSystem();renderBurning();
     if(AT==='tasks')renderTasks();
     if(AT==='board')renderBoard();
