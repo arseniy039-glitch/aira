@@ -233,7 +233,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg2);border-bottom:1px 
     </div>
   </div>
   <input class="sinput" id="bdsearch" type="search" placeholder="Поиск…" autocomplete="off">
-  <div class="frow"><button class="fbtn" id="bd-ovd" data-on="0">⏰ Только просроченные</button></div>
+  <div class="frow"><button class="fbtn" id="bd-ovd" data-on="0">⏰ Только просроченные</button><button class="fbtn" id="bd-done" data-on="0">✅ Показать сделанное</button></div>
   <div class="bdlegend">
     <span><i class="bd-ac bd-ov"></i>просрочено</span>
     <span><i class="bd-ac bd-td"></i>сегодня</span>
@@ -574,16 +574,17 @@ $('vl').addEventListener('click',()=>{$('vl').classList.add('on');$('vb').classL
 $('vb').addEventListener('click',()=>{$('vb').classList.add('on');$('vl').classList.remove('on');TF.v='board';if(BD)apply(BD.tasks||[])});
 
 // ===== BOARD (бизнесы/проекты) =====
-const BIZ_ORDER=['Aira','Aira Home','Aira Windows/Artech','Клопик','Личное','Без проекта'];
+const BIZ_ORDER=['Aira','Aira Home','Окна (Artech / Aira Windows)','Клопик/инфра','Юридика и AIMA','Личное и семья','Без области'];
 function bizOf(area){
   const a=(area||'').toLowerCase();
-  if(!area||area==='—')return'Без проекта';
-  if(a.includes('artech')||a.includes('windows'))return'Aira Windows/Artech';
+  if(!area||area==='—')return'Без области';
+  if(a.includes('artech')||a.includes('windows')||a.includes('окна'))return'Окна (Artech / Aira Windows)';
   if(a.includes('aira home')||a.includes('airahome'))return'Aira Home';
-  if(a.includes('клопик')||a.includes('code')||a.includes('productivity'))return'Клопик';
-  if(a.includes('личное')||a.includes('семья')||a.includes('резиденц')||a.includes('aima')||a.includes('юридик')||a.includes('карьер')||a.includes('bobo'))return'Личное';
+  if(a.includes('клопик')||a.includes('code')||a.includes('productivity')||a.includes('инфра')||a.includes('infra'))return'Клопик/инфра';
+  if(a.includes('aima')||a.includes('юридик')||a.includes('юрид'))return'Юридика и AIMA';
+  if(a.includes('личное')||a.includes('семья')||a.includes('резиденц')||a.includes('карьер')||a.includes('bobo'))return'Личное и семья';
   if(a.includes('aira'))return'Aira';
-  return'Без проекта';
+  return'Без области';
 }
 function dlClass(t){
   if(!t.deadline)return'no';
@@ -594,12 +595,13 @@ function dlClass(t){
   if(t.deadline<=wk.toISOString().slice(0,10))return'wk';
   return'no';
 }
-let BV={mode:'board',q:'',ovd:false};
-try{const m=localStorage.getItem('hubBoardMode');if(m==='board'||m==='tree')BV.mode=m;}catch(e){}
+let BV={mode:'board',q:'',ovd:false,done:false};
+try{const m=localStorage.getItem('hubBoardMode');if(m==='board'||m==='tree')BV.mode=m;BV.done=localStorage.getItem('hubBoardDone')==='1';}catch(e){}
 function bvSet(mode){BV.mode=mode;try{localStorage.setItem('hubBoardMode',mode);}catch(e){}
   $('bv-board').classList.toggle('on',mode==='board');$('bv-tree').classList.toggle('on',mode==='tree');renderBoard();}
 function bdFilter(tasks){
   let f=tasks;
+  if(!BV.done)f=f.filter(t=>t.status!=='Done');
   if(BV.ovd)f=f.filter(t=>t.status!=='Done'&&dlClass(t)==='ov');
   if(BV.q){const q=BV.q.toLowerCase();f=f.filter(t=>(t.name||'').toLowerCase().includes(q)||(t.area||'').toLowerCase().includes(q));}
   return f;
@@ -658,6 +660,8 @@ $('bv-board').addEventListener('click',()=>bvSet('board'));
 $('bv-tree').addEventListener('click',()=>bvSet('tree'));
 $('bdsearch').addEventListener('input',e=>{BV.q=e.target.value;renderBoard();});
 $('bd-ovd').addEventListener('click',()=>{BV.ovd=!BV.ovd;$('bd-ovd').classList.toggle('on',BV.ovd);renderBoard();});
+$('bd-done').addEventListener('click',()=>{BV.done=!BV.done;$('bd-done').classList.toggle('on',BV.done);try{localStorage.setItem('hubBoardDone',BV.done?'1':'0');}catch(e){}renderBoard();});
+$('bd-done').classList.toggle('on',BV.done);
 $('bv-board').classList.toggle('on',BV.mode==='board');$('bv-tree').classList.toggle('on',BV.mode==='tree');
 
 // Load
