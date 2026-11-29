@@ -168,6 +168,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg2);border-bottom:1px 
     <button class="tb" data-tab="system" id="bt-system">Система</button>
     <button class="tb" data-tab="crm" id="bt-crm">Контакты</button>
     <button class="tb" data-tab="life" id="bt-life">Жизнь</button>
+    <button class="tb" data-tab="decisions" id="bt-decisions">Решения</button>
   </div>
 </header>
 
@@ -372,6 +373,20 @@ header{position:sticky;top:0;z-index:30;background:var(--bg2);border-bottom:1px 
   </div>
 </div>
 
+<div class="pane" id="pn-decisions">
+  <div class="card">
+    <div class="ctitle">🤔 Ждут решения</div>
+    <div id="dec-open"><div class="load">Загрузка…</div></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">✅ Отвечено</div>
+    <div id="dec-done"><div class="load">Загрузка…</div></div>
+  </div>
+  <div class="card">
+    <div class="row"><span class="dot dim"></span><span>Отвечать одним нажатием — в боте <a href="https://t.me/aira_klopik_bot" target="_blank" rel="noopener">@aira_klopik_bot</a> (/decide). Эта вкладка только для чтения.</span></div>
+  </div>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -396,7 +411,27 @@ document.querySelectorAll('.tb').forEach(b=>b.addEventListener('click',()=>{
   if(AT==='products')renderProductsTab();
   if(AT==='crm'){if(!CD)loadCRM();else renderCRMTab();}
   if(AT==='life')renderLifeTab();
+  if(AT==='decisions')loadDecisions();
 }));
+
+// DECISIONS (DEC1): read-only list; answering happens one-tap in @aira_klopik_bot.
+async function loadDecisions(){
+  try{
+    const r=await fetch('/dashboard/api/decisions');
+    const d=await r.json();
+    const D=d.decisions||[];
+    const open=D.filter(x=>!x.answered_at), done=D.filter(x=>x.answered_at);
+    $('dec-open').innerHTML = open.length
+      ? open.map(x=>`<div class="row"><span class="dot warn"></span><span style="flex:1">${esc(x.question)}<br><small style="opacity:.6">${esc((x.options||[]).join(' / '))}</small></span></div>`).join('')
+      : `<div class="row"><span class="dot ok"></span><span>Открытых решений нет${d.route!=='live'?' (прямая связь с VPS появится после включения маршрута /klopik/*, B1)':''}.</span></div>`;
+    $('dec-done').innerHTML = done.length
+      ? done.map(x=>`<div class="row"><span class="dot ok"></span><span style="flex:1">${esc(x.question)}<br><small style="opacity:.6">✅ ${esc(x.answer||'')}</small></span></div>`).join('')
+      : `<div class="row"><span class="dot dim"></span><span>Пока ничего.</span></div>`;
+  }catch(e){
+    $('dec-open').innerHTML=`<div class="row"><span class="dot bad"></span><span>Нет связи. Решения — в боте @aira_klopik_bot.</span></div>`;
+    $('dec-done').innerHTML='';
+  }
+}
 
 let HD=null,BD=null,CD=null;
 let TF={s:'all',a:'all',q:'',v:'list'};
