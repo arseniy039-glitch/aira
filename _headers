@@ -1,0 +1,8 @@
+# WQ1: browser caching for static assets (Cloudflare Pages).
+# Assets are not content-hashed, so TTLs are moderate to avoid serving stale
+# files after a deploy. Raise to `max-age=31536000, immutable` only once asset
+# filenames are content-hashed.
+/assets/*
+  Cache-Control: public, max-age=86400
+/img/*
+  Cache-Control: public, max-age=604800
