@@ -203,6 +203,8 @@ let FB = {};             // latest task_feedback per Notion id (HB1)
 let current = null;      // task shown in modal
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// HB1: display rename of the Notion area «Юридика и AIMA» → «Юридические вопросы и AIMA» (Hub-side only).
+function areaLabel(a){ return a && /Юридика/.test(a) ? 'Юридические вопросы и AIMA' : (a || ''); }
 
 /* ---------- task feedback (HB1) ---------- */
 const FBURL = '/dashboard/api/feedback';
@@ -241,7 +243,7 @@ async function sendFb(t, answer){
   $('#fbBtns').querySelectorAll('button').forEach(b=>b.disabled=true); msg.textContent='Сохраняю…';
   try{
     const r=await fetch(FBURL,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({notion_id:t.id,title:t.name,area:t.area,answer,date,who,reason,note})});
+      body:JSON.stringify({notion_id:t.id,title:t.name,area:areaLabel(t.area),answer,date,who,reason,note})});
     const j=await r.json(); if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
     FB[t.id]=j.feedback; msg.textContent='Сохранено.'; renderFbCur(t); render();
   }catch(e){ msg.textContent='Не сохранилось ('+e.message+').'; }
@@ -302,7 +304,7 @@ function render(){
       return `<div class="prio-group"><div class="prio-label">${lbl}</div><div class="cards">${cards}</div></div>`;
     }).join('');
 
-    const disp = area === '—' ? 'Без области' : area;
+    const disp = area === '—' ? 'Без области' : areaLabel(area);
     return `<div class="area" data-area="${esc(area)}">
       <h2>${esc(disp)} <span class="cnt">${list.length} показано · ${doneN}/${total} done</span></h2>
       <div class="branches">${groupsHtml}</div>
@@ -377,7 +379,7 @@ function openModal(id){
   const t = TASKS.find(x=>x.id===id); if (!t) return;
   current = t;
   $('#mName').textContent = t.name;
-  $('#mSub').textContent = `${t.area}  ·  ${t.priority||'—'}  ·  ${t.status||'—'}`;
+  $('#mSub').textContent = `${areaLabel(t.area)}  ·  ${t.priority||'—'}  ·  ${t.status||'—'}`;
   $('#mNA').textContent = t.next_action || '—';
   const hasBB = t.blocked_by && t.blocked_by.trim();
   $('#mBBlabel').style.display = hasBB ? '' : 'none';

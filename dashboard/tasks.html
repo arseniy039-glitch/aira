@@ -32,6 +32,8 @@
 const GROUPS = [['active','Active','В работе'],['wait','Waiting','Ждут'],['done','Done','Готово']];
 let TASKS = [], FB = {}, f = {status: store.get('tasks_status', 'open'), area: '', prio: '', over: false};
 const today = todayIso();
+// HB1: display rename of the Notion area «Юридика и AIMA» → «Юридические вопросы и AIMA» (Hub-side only).
+const areaLabel = a => a && /Юридика/.test(a) ? 'Юридические вопросы и AIMA' : (a || '');
 // Latest answer (task_feedback) per task, keyed by Notion id. Loaded once; non-fatal if the proxy is down.
 function fbTag(fb){
   if (!fb) return '';
@@ -66,7 +68,7 @@ async function load(){
     TASKS = d.tasks || [];
     $('upd').textContent = d.generated_at ? 'обновлено ' + ago(d.generated_at) : '';
     const areas = [...new Set(TASKS.map(t => t.area).filter(a => a && a !== '—'))].sort();
-    const sel = $('fArea'), cur = sel.value; sel.length = 1; areas.forEach(a => sel.add(new Option(a, a))); sel.value = cur;
+    const sel = $('fArea'), cur = sel.value; sel.length = 1; areas.forEach(a => sel.add(new Option(areaLabel(a), a))); sel.value = cur;
     try { FB = {}; const fb = await getJSON('/dashboard/api/feedback'); (fb.feedback || []).forEach(r => FB[r.notion_id] = r); } catch (e) {}
     render();
   } catch (e) {
@@ -95,7 +97,7 @@ function render(){
 function card(t){
   const p = prio(t.priority), od = overdue(t);
   return `<button class="lead${st(t)==='done'?' muted':''}" data-id="${t.id}">
-    <div class="row"><span class="tag ${p.cls}">${p.lbl}</span><span class="place">${esc(t.area || '—')}</span>
+    <div class="row"><span class="tag ${p.cls}">${p.lbl}</span><span class="place">${esc(areaLabel(t.area) || '—')}</span>
       ${t.deadline ? `<span class="age${od?' bad-t':''}">${od?'просрочено · ':''}${fmtDate(t.deadline)}</span>` : ''}${fbTag(FB[t.id])}</div>
     <div class="txt"><b>${esc(t.name)}</b></div>
     ${t.next_action && t.next_action !== t.name ? `<div class="place">${esc(t.next_action.slice(0, 160))}</div>` : ''}
@@ -108,7 +110,7 @@ function openTask(id){
   const body = Sheet.open(t.name, `
     <div class="row"><span class="tag ${p.cls}">${p.lbl}</span><span class="tag t-st">${esc(t.status || '—')}</span>${od ? '<span class="tag t-now">Просрочено</span>' : ''}</div>
     <dl>
-      <dt>Область</dt><dd>${esc(t.area || '—')}</dd>
+      <dt>Область</dt><dd>${esc(areaLabel(t.area) || '—')}</dd>
       <dt>Дедлайн</dt><dd class="${od ? 'bad-t' : ''}">${t.deadline ? fmtDate(t.deadline) : '—'}</dd>
     </dl>
     <div class="box"><h3>Следующий шаг</h3>${esc(t.next_action || '—')}</div>
@@ -165,7 +167,7 @@ async function sendFb(t, answer){
   $('fbBtns').querySelectorAll('button').forEach(b => b.disabled = true); msg.textContent = 'Сохраняю…';
   try {
     const j = await getJSON('/dashboard/api/feedback', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({notion_id: t.id, title: t.name, area: t.area, answer, date, who, reason, note})});
+      body: JSON.stringify({notion_id: t.id, title: t.name, area: areaLabel(t.area), answer, date, who, reason, note})});
     if (!j.ok) throw new Error(j.error || 'ошибка');
     FB[t.id] = j.feedback; msg.textContent = 'Сохранено.'; renderFbCur(t); render();
   } catch (e) { msg.textContent = 'Не сохранилось (' + e.message + ').'; }
