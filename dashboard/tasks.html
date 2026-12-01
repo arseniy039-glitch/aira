@@ -30,8 +30,18 @@
 <script src="/dashboard/nav.js"></script>
 <script>
 const GROUPS = [['active','Active','В работе'],['wait','Waiting','Ждут'],['done','Done','Готово']];
-let TASKS = [], f = {status: store.get('tasks_status', 'open'), area: '', prio: '', over: false};
+let TASKS = [], FB = {}, f = {status: store.get('tasks_status', 'open'), area: '', prio: '', over: false};
 const today = todayIso();
+// Latest answer (task_feedback) per task, keyed by Notion id. Loaded once; non-fatal if the proxy is down.
+function fbTag(fb){
+  if (!fb) return '';
+  const od = fb.date && fb.date.slice(0,10) < today;
+  const red = (fb.answer === 'will_do' || fb.answer === 'waiting') && od;
+  const muted = fb.answer === 'done' || fb.answer === 'wont_do';
+  const L = {done:'✓ сделал', will_do:'сделаю '+fmtDate(fb.date), postpone:'отложено до '+fmtDate(fb.date),
+             wont_do:'не буду', waiting:'жду: '+(fb.who||'?')+(fb.date?' до '+fmtDate(fb.date):'')}[fb.answer] || fb.answer;
+  return `<span class="tag ${red?'t-now':'t-st'}"${muted?' style="opacity:.55"':''}>${esc(L)}</span>`;
+}
 const st = t => { const s = (t.status || '').toLowerCase(); return s.startsWith('done') ? 'done' : s.startsWith('active') ? 'active' : 'wait'; };
 function prio(p){ p = (p || '').toLowerCase();
   if (p.includes('high') || p.includes('🔴')) return {k:0, lbl:'High', cls:'t-now'};
@@ -57,6 +67,7 @@ async function load(){
     $('upd').textContent = d.generated_at ? 'обновлено ' + ago(d.generated_at) : '';
     const areas = [...new Set(TASKS.map(t => t.area).filter(a => a && a !== '—'))].sort();
     const sel = $('fArea'), cur = sel.value; sel.length = 1; areas.forEach(a => sel.add(new Option(a, a))); sel.value = cur;
+    try { FB = {}; const fb = await getJSON('/dashboard/api/feedback'); (fb.feedback || []).forEach(r => FB[r.notion_id] = r); } catch (e) {}
     render();
   } catch (e) {
     $('list').innerHTML = `<div class="err">Не удалось загрузить задачи (${esc(e.message)}).<br><button class="chip" onclick="load()">Повторить</button></div>`;
@@ -85,7 +96,7 @@ function card(t){
   const p = prio(t.priority), od = overdue(t);
   return `<button class="lead${st(t)==='done'?' muted':''}" data-id="${t.id}">
     <div class="row"><span class="tag ${p.cls}">${p.lbl}</span><span class="place">${esc(t.area || '—')}</span>
-      ${t.deadline ? `<span class="age${od?' bad-t':''}">${od?'просрочено · ':''}${fmtDate(t.deadline)}</span>` : ''}</div>
+      ${t.deadline ? `<span class="age${od?' bad-t':''}">${od?'просрочено · ':''}${fmtDate(t.deadline)}</span>` : ''}${fbTag(FB[t.id])}</div>
     <div class="txt"><b>${esc(t.name)}</b></div>
     ${t.next_action && t.next_action !== t.name ? `<div class="place">${esc(t.next_action.slice(0, 160))}</div>` : ''}
     ${t.blocked_by && t.blocked_by.trim() ? `<div class="row"><span class="tag t-warn">🔗 ждёт: ${esc(t.blocked_by.slice(0, 60))}</span></div>` : ''}
@@ -103,9 +114,23 @@ function openTask(id){
     <div class="box"><h3>Следующий шаг</h3>${esc(t.next_action || '—')}</div>
     ${t.blocked_by && t.blocked_by.trim() ? `<div class="box warn"><h3>Blocked by</h3>${esc(t.blocked_by)}
       ${tgt && tgt.id !== t.id ? `<br><a href="#" data-goto="${tgt.id}">Открыть: ${esc(tgt.name)} (${esc(tgt.status)}) →</a>` : ''}</div>` : ''}
-    ${t.url ? `<a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">Открыть в Notion</a>` : ''}
+    <div class="box"><h3>Мой ответ Клопику</h3>
+      <div id="fbCur"></div>
+      <div class="stbtns" id="fbBtns">
+        <button class="btn ok" data-ans="done">Сделал</button>
+        <button class="btn" data-ans="will_do">Сделаю…</button>
+        <button class="btn" data-ans="postpone">Отложить…</button>
+        <button class="btn" data-ans="wont_do">Не буду…</button>
+        <button class="btn" data-ans="waiting">Жду другого…</button>
+      </div>
+      <textarea id="fbNote" rows="2" placeholder="Заметка (необязательно)" style="width:100%;margin-top:8px;box-sizing:border-box"></textarea>
+      <div class="msg" id="fbMsg"></div>
+    </div>
     <div class="stbtns" id="stb"></div>
-    <div class="msg" id="stMsg">Смена статуса — двойным нажатием: первое спрашивает подтверждение.</div>`, 'task-' + id);
+    <div class="msg" id="stMsg">Смена статуса — двойным нажатием: первое спрашивает подтверждение.</div>
+    ${t.url ? `<a class="nl" href="${esc(t.url)}" target="_blank" rel="noopener" style="display:block;margin-top:14px;font-size:.78rem;opacity:.7">Открыть в Notion →</a>` : ''}`, 'task-' + id);
+  renderFbCur(t);
+  $('fbBtns').querySelectorAll('[data-ans]').forEach(b => b.onclick = () => sendFb(t, b.dataset.ans));
   const opts = st(t) === 'done' ? [['Active','Вернуть в Active'],['Waiting','→ Waiting']]
              : st(t) === 'wait' ? [['Done','Выполнено'],['Active','→ Active']]
              : [['Done','Выполнено'],['Waiting','→ Waiting']];
@@ -113,6 +138,38 @@ function openTask(id){
   $('stb').querySelectorAll('[data-set]').forEach(b => b.onclick = () => confirmTap(b, 'Точно: ' + b.dataset.set + '?', () => setStatus(t, b.dataset.set)));
   const g = body.querySelector('[data-goto]');
   if (g) g.onclick = e => { e.preventDefault(); Sheet.close(); setTimeout(() => openTask(g.dataset.goto), 300); };
+}
+async function renderFbCur(t){
+  const box = $('fbCur'); box.innerHTML = '<span style="opacity:.6">загрузка…</span>';
+  try {
+    const d = await getJSON('/dashboard/api/feedback?notion_id=' + encodeURIComponent(t.id));
+    const h = d.history || [];
+    if (!h.length) { box.innerHTML = '<span style="opacity:.6">пока нет ответа</span>'; return; }
+    box.innerHTML = '<div>Сейчас: ' + fbTag(d.latest) + '</div>'
+      + '<details style="margin-top:6px"><summary style="opacity:.6;cursor:pointer">история (' + h.length + ')</summary>'
+      + h.slice().reverse().map(r => `<div style="opacity:.7;font-size:.8rem;margin-top:4px">${fbTag(r)}${r.note?' · '+esc(r.note):''}</div>`).join('')
+      + '</details>';
+  } catch (e) { box.innerHTML = '<span style="opacity:.6">история недоступна</span>'; }
+}
+async function sendFb(t, answer){
+  let date = '', who = '', reason = '';
+  if (answer === 'will_do' || answer === 'postpone') {
+    date = (prompt(answer === 'postpone' ? 'Отложить до (ГГГГ-ММ-ДД):' : 'Сделаю к (ГГГГ-ММ-ДД):', today) || '').trim(); if (!date) return;
+  }
+  if (answer === 'waiting') {
+    who = (prompt('Жду кого?') || '').trim(); if (!who) return;
+    date = (prompt('Дата проверки (ГГГГ-ММ-ДД):', today) || '').trim(); if (!date) return;
+  }
+  if (answer === 'wont_do') { reason = (prompt('Причина (обязательно):') || '').trim(); if (!reason) return; }
+  const note = $('fbNote').value.trim(), msg = $('fbMsg');
+  $('fbBtns').querySelectorAll('button').forEach(b => b.disabled = true); msg.textContent = 'Сохраняю…';
+  try {
+    const j = await getJSON('/dashboard/api/feedback', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({notion_id: t.id, title: t.name, area: t.area, answer, date, who, reason, note})});
+    if (!j.ok) throw new Error(j.error || 'ошибка');
+    FB[t.id] = j.feedback; msg.textContent = 'Сохранено.'; renderFbCur(t); render();
+  } catch (e) { msg.textContent = 'Не сохранилось (' + e.message + ').'; }
+  $('fbBtns').querySelectorAll('button').forEach(b => b.disabled = false);
 }
 async function setStatus(t, status){
   const btns = [...$('stb').querySelectorAll('button')];

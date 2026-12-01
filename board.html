@@ -174,6 +174,17 @@ body.mode-tree .card::before{display:none}
     <div class="val" id="mNA"></div>
     <div class="field" id="mBBlabel" style="display:none">Blocked By</div>
     <div class="val" id="mBB" style="display:none"></div>
+    <div class="field">Мой ответ Клопику</div>
+    <div class="val" id="mFbCur"></div>
+    <div class="row" id="fbBtns">
+      <button data-ans="done">Сделал</button>
+      <button data-ans="will_do">Сделаю…</button>
+      <button data-ans="postpone">Отложить…</button>
+      <button data-ans="wont_do">Не буду…</button>
+      <button data-ans="waiting">Жду…</button>
+    </div>
+    <textarea id="mFbNote" rows="2" placeholder="Заметка (необязательно)" style="width:100%;margin-top:6px;box-sizing:border-box"></textarea>
+    <div class="sub" id="mFbMsg"></div>
     <div class="row">
       <span id="statusBtns"></span>
       <button id="closeBtn">Закрыть</button>
@@ -188,9 +199,54 @@ const ENDPOINT = 'https://n8n.aira-ai.net/webhook/board-data';
 const $ = s => document.querySelector(s);
 const grid = $('#grid'), svg = $('#svg'), wrap = $('#wrap'), meta = $('#meta');
 let TASKS = [];
+let FB = {};             // latest task_feedback per Notion id (HB1)
 let current = null;      // task shown in modal
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ---------- task feedback (HB1) ---------- */
+const FBURL = '/dashboard/api/feedback';
+const todayIso = (()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)})();
+function fmtD(d){if(!d)return'—';const [y,m,dd]=String(d).slice(0,10).split('-');return dd+'.'+m+'.'+y}
+function fbTag(fb){
+  if(!fb) return '';
+  const od = fb.date && fb.date.slice(0,10) < todayIso;
+  const red = (fb.answer==='will_do'||fb.answer==='waiting') && od;
+  const muted = fb.answer==='done'||fb.answer==='wont_do';
+  const L = {done:'✓ сделал',will_do:'сделаю '+fmtD(fb.date),postpone:'отложено до '+fmtD(fb.date),
+             wont_do:'не буду',waiting:'жду: '+(fb.who||'?')+(fb.date?' до '+fmtD(fb.date):'')}[fb.answer] || fb.answer;
+  return `<span class="fb-badge" style="${red?'color:#b3231f;':''}${muted?'opacity:.55;':''}">${esc(L)}</span>`;
+}
+async function loadFb(){
+  try{ FB={}; const r=await fetch(FBURL); if(r.ok){ const d=await r.json(); (d.feedback||[]).forEach(x=>FB[x.notion_id]=x); } }catch(e){}
+}
+async function renderFbCur(t){
+  const box=$('#mFbCur'); box.innerHTML='загрузка…';
+  try{
+    const r=await fetch(FBURL+'?notion_id='+encodeURIComponent(t.id)); const d=await r.json();
+    const h=d.history||[];
+    if(!h.length){ box.innerHTML='<span style="opacity:.6">пока нет ответа</span>'; return; }
+    box.innerHTML='Сейчас: '+fbTag(d.latest)
+      +'<details style="margin-top:4px"><summary style="opacity:.6;cursor:pointer">история ('+h.length+')</summary>'
+      +h.slice().reverse().map(x=>`<div style="opacity:.7;font-size:.8rem;margin-top:3px">${fbTag(x)}${x.note?' · '+esc(x.note):''}</div>`).join('')
+      +'</details>';
+  }catch(e){ box.innerHTML='<span style="opacity:.6">история недоступна</span>'; }
+}
+async function sendFb(t, answer){
+  let date='',who='',reason='';
+  if(answer==='will_do'||answer==='postpone'){ date=(prompt(answer==='postpone'?'Отложить до (ГГГГ-ММ-ДД):':'Сделаю к (ГГГГ-ММ-ДД):',todayIso)||'').trim(); if(!date)return; }
+  if(answer==='waiting'){ who=(prompt('Жду кого?')||'').trim(); if(!who)return; date=(prompt('Дата проверки (ГГГГ-ММ-ДД):',todayIso)||'').trim(); if(!date)return; }
+  if(answer==='wont_do'){ reason=(prompt('Причина (обязательно):')||'').trim(); if(!reason)return; }
+  const note=$('#mFbNote').value.trim(), msg=$('#mFbMsg');
+  $('#fbBtns').querySelectorAll('button').forEach(b=>b.disabled=true); msg.textContent='Сохраняю…';
+  try{
+    const r=await fetch(FBURL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({notion_id:t.id,title:t.name,area:t.area,answer,date,who,reason,note})});
+    const j=await r.json(); if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
+    FB[t.id]=j.feedback; msg.textContent='Сохранено.'; renderFbCur(t); render();
+  }catch(e){ msg.textContent='Не сохранилось ('+e.message+').'; }
+  $('#fbBtns').querySelectorAll('button').forEach(b=>b.disabled=false);
+}
 
 function prioRank(p){
   p = (p||'').toLowerCase();
@@ -261,6 +317,7 @@ function render(){
       <span class="st dot ${statusCls(t.status)}"></span>
       <span class="nm">${esc(t.name)}${dep}</span>
       ${t.next_action ? `<span class="na">${esc(t.next_action)}</span>` : ''}
+      ${FB[t.id] ? fbTag(FB[t.id]) : ''}
     </div>`;
   }
 
@@ -328,6 +385,10 @@ function openModal(id){
   $('#mBB').textContent = hasBB ? t.blocked_by : '';
   $('#mLink').href = t.url || '#';
   renderStatusBtns(t);
+  $('#mFbNote').value = '';
+  $('#mFbMsg').textContent = '';
+  renderFbCur(t);
+  $('#fbBtns').querySelectorAll('[data-ans]').forEach(b => b.onclick = () => sendFb(t, b.dataset.ans));
   $('#ov').classList.add('show');
 }
 function closeModal(){ $('#ov').classList.remove('show'); current=null; }
@@ -385,6 +446,7 @@ async function load(){
     const data = await res.json();
     TASKS = data.tasks || [];
     meta.textContent = `${TASKS.length} задач · ${new Date(data.generated_at).toLocaleString('ru-RU')}`;
+    await loadFb();
     render();
   }catch(e){
     grid.innerHTML = '<div class="state err">Не удалось загрузить: '+esc(e.message)+'</div>';
