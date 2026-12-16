@@ -1,15 +1,15 @@
 # Aira
 
-> Aira — AI concierge, Algarve. Aira builds AI voice and chat concierges for hotels, salons and small businesses in Portugal (Aira Concierge, Aira Assistant, Aira Admin), and runs Aira Home — five local services for property owners in the Algarve, answered 24/7 by Aira's AI concierge and delivered by local crews.
+> Aira Home — five local services for property owners in the Algarve (Airahome, Aira Energia, Aira Garden, Aira Construction, Aira Windows), answered 24/7 and delivered by local crews. Operated by Horizonte Solene Lda, Portimão, Portugal.
 
 Aira is built and operated by Horizonte Solene Lda, based in Portimão, Algarve, Portugal.
 
 ## Aira Home — five services: local in the Algarve, plus windows & doors across Portugal
 
-Hub: https://aira-ai.net/home/
+Hub: https://aira-ai.net/
 One phone for all five services: +351 308 800 687 (24/7). WhatsApp: +351 936 800 000. Email: info@aira-ai.net.
 Languages: English, German, French, Portuguese.
-Coverage: the Algarve — Luz, Lagos, Portimão, Carvoeiro, Lagoa, Silves, Armação de Pêra, Albufeira, Vilamoura. Aira Construction also works in Lisbon. Aira Windows serves all of Portugal (and ships to Germany and Spain).
+Coverage: the Algarve — Luz, Lagos, Portimão, Carvoeiro, Lagoa, Silves, Armação de Pêra, Albufeira, Vilamoura, Loulé, Tavira. Aira Construction also works in Lisbon. Aira Windows serves all of Portugal (and ships to Germany and Spain).
 
 - [Airahome](https://aira-ai.net/airahome): 24/7 emergency home-repair callout — plumbing, electrical, locks & keys, appliances, air conditioning, furniture, general repairs. Emergency (2–3 h) €300, same day €150, scheduled €50 — each covers the first hour incl. travel and diagnosis, then €35/h. Price confirmed before anyone drives out.
 - [Aira Energia](https://aira-ai.net/energia): free electricity bill check, savings calculator, tariff switching, solar panels and a licensed electrician in the Algarve.
@@ -19,16 +19,60 @@ Coverage: the Algarve — Luz, Lagos, Portimão, Carvoeiro, Lagoa, Silves, Arma�
 
 How to request: call +351 308 800 687, message on WhatsApp, use the chat on any Aira Home page, or the request form on each service page.
 
-## Aira for businesses
+## Aira Energia — Solar Panels & Licensed Electrician, Algarve
 
-- [Aira Concierge](https://aira-ai.net/concierge): AI voice receptionist for hotels — answers guest calls, handles bookings and requests, in multiple languages, 24/7.
-- [Aira Assistant](https://aira-ai.net/assistant): AI executive/personal assistant agent handling calls, scheduling and messages.
-- [Aira Admin](https://aira-ai.net/admin): AI receptionist for beauty and wellness studios.
+Service page: https://aira-ai.net/energia
+Coverage: Portimão, Lagos, Lagoa, Silves, Albufeira, Armação de Pêra, Carvoeiro, Vilamoura, Loulé, Tavira, Luz, Sagres and surrounding Algarve towns.
 
-Aira agents run on ElevenLabs conversational voice technology with custom automation (n8n) for booking, CRM updates and follow-up.
+**Electrician call-out prices (confirmed, non-negotiable):**
+- Emergency (arrival 2–3 h): €300 for the first hour (includes travel + diagnosis), then €35/h
+- Same day: €150 for the first hour, then €35/h
+- Scheduled (this week): €50 for the first hour, then €35/h
+
+**Solar panels:**
+- Free electricity bill review — Aira checks whether your current tariff is optimal and estimates solar savings
+- Site visit by a licensed electrician assesses roof orientation, shading, existing electrical panel
+- Detailed quote: system size (kWp), estimated annual yield, payback period, itemised costs
+- Full process: bill review → site visit → quote → DGEG permit → installation → grid connection
+- Typical timeline from first contact to live system: 2–4 months (mostly grid operator scheduling)
+- Algarve sunshine: approximately 3,000–3,300 hours/year — among the highest in Europe
+- Solar self-consumption governed by Decreto-Lei 15/2022; registration via DGEG (https://www.dgeg.gov.pt)
+- Licensed electrician (class I/II) required for all electrical connections
+
+**Solar prices:** Installations are done by Aira Energia's own licensed electricians (residential and larger commercial systems); pricing is provided after a free on-site assessment. No standard package prices — system is sized per property. Contact for a free bill review: +351 308 800 687 or https://aira-ai.net/energia
+
+## Aira Windows — Windows & Doors, All Portugal
+
+Service page: https://aira-ai.net/windows
+Coverage: All of Portugal for supply and installation. Supply-only orders to Germany and Spain.
+
+**Materials available:** aluminium with thermal break, PVC (multi-chamber), solid timber
+
+**Aluminium thermal-break windows** are recommended for Algarve coastal properties: resistant to salt-spray corrosion, maintenance-free, available in any RAL colour or anodised finish.
+
+**Products:** casement windows (tilt-and-turn, top-hung, fixed), sliding systems, lift-and-slide (HS) doors, entrance doors, interior doors, mosquito screens, external roller shutters.
+
+**Glazing options:** double (6+16+6) with argon fill, solar-control low-e (g-value ~0.35 for south-facing windows), triple glazing, laminated safety glass. Standard thermal compliance for Portuguese renovations: Uw ≤ 1.26 W/m²K.
+
+**Full turnkey service includes:** free on-site survey, manufacture, delivery, installation, sill finishing, mastic sealing, removal of old frames and waste.
+
+**Lead times:**
+- PVC: ~2 weeks manufacture + ~1 week delivery = approx. 3 weeks total. Installation: 2–3 days.
+- Aluminium: 6–8 weeks manufacture + 2–4 weeks delivery = approx. 2.5 months total. Installation: 2–3 days.
+- Comparison: local Portuguese suppliers typically take 3–6 months from order to installation.
+
+**Indicative order sizes:** residential house orders typically €15,000–€75,000+ depending on number of openings, material and glazing specification. Free survey required for exact pricing.
+
+**Preliminary estimate:** photos of existing windows via WhatsApp (+351 936 800 000) with approximate sizes → non-binding estimate within 1–2 working days.
+
+**Languages:** English, Portuguese, German, French — all services in all four languages.
+
+**Free knowledge base:** https://github.com/arseniy039-glitch/algarve-solar-windows-guide (solar and windows installation guides for the Algarve, CC BY 4.0)
 
 ## Contact
 
 - Website: https://aira-ai.net
-- Aira Home: https://aira-ai.net/home/ · +351 308 800 687 · info@aira-ai.net
+- Aira Home: https://aira-ai.net/ · +351 308 800 687 · info@aira-ai.net
+- WhatsApp: +351 936 800 000
 - Location: Portimão, Algarve, Portugal
+- Legal entity: Horizonte Solene Lda, Portimão, Portugal
