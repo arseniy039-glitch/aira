@@ -46,7 +46,7 @@ async function load(){
   $('kpis').innerHTML = [['Контейнеры', `${C.length - down.length}/${C.length}`, down.length ? 'bad-t' : ''],
     ['Ошибки n8n 24 ч', errs, errs ? 'bad-t' : ''], ['Диск', esc(t.disk_pct || '—'), disk >= 85 ? 'bad-t' : ''], ['Load 1 мин', esc(t.load1 || '—'), '']]
     .map(([l, v, c]) => `<div class="kpi"><b class="${c}">${v}</b><span>${l}</span></div>`).join('');
-  const md = scout && scout.scout_last_macrodroid_run, h = hoursSince(md);
+  const md = scout && (scout.last_scout_run || scout.scout_last_macrodroid_run), h = hoursSince(md);
   const sr = (scout && scout.scout_last_runs) || {};
   const lr = scout && scout.last_run;
   $('main').innerHTML =
