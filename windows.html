@@ -25,6 +25,11 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","name":"Aira Windows — FAQ: Windows & Doors Portugal","url":"https://aira-ai.net/windows","mainEntity":[{"@type":"Question","name":"How much do new windows cost in the Algarve?","acceptedAnswer":{"@type":"Answer","text":"A typical house in the Algarve with 10–15 windows and 1–2 doors runs between €15,000 and €40,000 for aluminium thermal-break systems, full turnkey (survey, manufacture, installation, sill finishing, waste removal). PVC is typically 25–35% lower. Exact pricing requires a free on-site survey. Contact Aira Windows: +351 308 800 687 or aira-ai.net/windows."}},{"@type":"Question","name":"How long does window replacement take in Portugal?","acceptedAnswer":{"@type":"Answer","text":"PVC windows: approximately 3 weeks from order to installation (2 weeks manufacture + 1 week delivery). Aluminium windows: approximately 2.5 months (6–8 weeks manufacture + 2–4 weeks delivery). Actual installation on-site for a typical house takes 2–3 days. Compared to local Portuguese suppliers who typically take 3–6 months."}},{"@type":"Question","name":"What is the best window material for the Algarve coastal climate?","acceptedAnswer":{"@type":"Answer","text":"Thermal-break aluminium with powder-coat or anodised finish is the most popular choice for Algarve coastal properties. It is impervious to salt-spray corrosion, requires no maintenance, and suits contemporary architecture. High-quality PVC is also corrosion-resistant and is the most economical option. Solid timber suits heritage or traditional properties but requires periodic maintenance."}},{"@type":"Question","name":"What glazing should I choose for Algarve properties?","acceptedAnswer":{"@type":"Answer","text":"For south- and west-facing windows in the Algarve, solar-control low-e double glazing (g-value ~0.35) significantly reduces summer overheating while maintaining natural light. For north-facing windows, standard 6+16+6 argon-fill double glazing is sufficient. Triple glazing (Uw ~0.6–0.7) is available for maximum energy performance."}},{"@type":"Question","name":"Does Aira Windows cover all of Portugal?","acceptedAnswer":{"@type":"Answer","text":"Yes — Aira Windows provides supply and installation across all of Portugal. For locations outside the Algarve (Lisbon, Porto, etc.), travel costs for the survey may apply. Aira Windows also supplies windows without installation to Germany and Spain."}},{"@type":"Question","name":"Is the removal of old windows included in the price?","acceptedAnswer":{"@type":"Answer","text":"Yes. Aira Windows' full turnkey service includes: demolition and removal of existing frames, supply and installation of new windows, sill finishing, mastic sealing, and removal of all old frames and packaging from the site. No separate charges."}},{"@type":"Question","name":"Can I get a window price estimate without a site visit?","acceptedAnswer":{"@type":"Answer","text":"Yes — send photos of your existing windows via WhatsApp (+351 936 800 000) with approximate dimensions and Aira Windows can provide a non-binding estimate within 1–2 working days. An on-site survey is needed for a binding quote."}},{"@type":"Question","name":"What is a thermal-break aluminium window?","acceptedAnswer":{"@type":"Answer","text":"A thermal-break (thermally-broken) aluminium frame has a barrier of low-conductivity polyamide inserted between the inner and outer aluminium sections, dramatically reducing heat transfer. It achieves Uw values of 1.0–1.4 W/m²K (depending on profile series and glazing), meeting the Portuguese REH renovation requirement of Uw ≤ 1.26 W/m²K."}},{"@type":"Question","name":"What languages does Aira Windows work in?","acceptedAnswer":{"@type":"Answer","text":"Aira Windows provides all services — survey, quote, installation management and aftercare — in English, Portuguese, German and French."}},{"@type":"Question","name":"What is a lift-and-slide (HS) door and when do I need one?","acceptedAnswer":{"@type":"Answer","text":"A lift-and-slide (HS) door lifts off its bottom seal when the handle is turned and slides on a low-friction track. It achieves better thermal performance (Uw ~1.3–1.6) and easier operation than a standard sliding door, and is recommended for openings wider than 3 metres — common on Algarve terraces and open-plan living areas."}},{"@type":"Question","name":"Do you install mosquito screens and roller shutters?","acceptedAnswer":{"@type":"Answer","text":"Yes. Aira Windows supplies and installs pleated, roller and fixed mosquito screens that fit any existing window without structural modifications. External aluminium roller shutters (manual, motorised or automated) are also available."}},{"@type":"Question","name":"How do I request a free survey from Aira Windows?","acceptedAnswer":{"@type":"Answer","text":"Call +351 308 800 687 (24/7), send a WhatsApp to +351 936 800 000 (photos welcome for a preliminary estimate), or fill in the form at aira-ai.net/windows. The survey and quote are free and without obligation."}}]}
 </script>
+<!-- Analytics config — replace IDs here, all in one place -->
+<script>window.airaConfig={gtm:'GTM-TODO',ga4:'G-TODO',pixel:'PIXEL_TODO'};</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',window.airaConfig.gtm);</script>
+<!-- End Google Tag Manager -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -211,10 +216,33 @@ footer{padding:3rem 1.75rem 2.5rem;border-top:1px solid var(--line);background:v
 .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease;}
 .reveal.in{opacity:1;transform:none;}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1;transform:none;}}
+
+/* ── PROCESS STRIP ── */
+.ps-step{counter-increment:step;display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;font-weight:600;color:var(--ink-dim);flex:1 1 0;min-width:0;padding:0.4rem 0.8rem 0.4rem 0;}
+.ps-step::before{content:counter(step);font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:700;color:#fff;background:var(--steel);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+@media(max-width:760px){.ps-step{font-size:0.75rem;padding:0.3rem 0.5rem;}}
+@media(max-width:480px){ol[style]{flex-direction:column;gap:0.4rem;}}
+
+/* ── FAQ ── */
+.faq-item{border-top:1px solid var(--line);}
+.faq-item:last-child{border-bottom:1px solid var(--line);}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:1.1rem 2rem 1.1rem 0;font-family:'Inter',sans-serif;font-size:0.98rem;font-weight:600;color:var(--ink);cursor:pointer;position:relative;line-height:1.4;}
+.faq-q::after{content:'+';position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.3rem;color:var(--steel);transition:transform 0.2s;}
+.faq-q[aria-expanded="true"]::after{content:'−';}
+.faq-a{font-size:0.9rem;color:var(--ink-dim);line-height:1.65;overflow:hidden;max-height:0;transition:max-height 0.3s ease,padding 0.3s ease;padding:0;}
+.faq-a.open{max-height:300px;padding-bottom:1rem;}
+
+/* ── B2B / TRUST ── */
+@media(max-width:760px){.b2b-wrap{grid-template-columns:1fr!important;}}
+@media(max-width:640px){.trust-wrap{grid-template-columns:1fr!important;}}
+@media(max-width:760px){.preco-wrap{grid-template-columns:1fr!important;}}
 </style>
 <link rel="stylesheet" href="/assets/aira-home.css">
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TODO" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- ══════════════════════ NAV ══════════════════════ -->
 <nav>
@@ -279,6 +307,19 @@ footer{padding:3rem 1.75rem 2.5rem;border-top:1px solid var(--line);background:v
     <span class="hero-stat" data-i18n="hero_stat_1">Chave na mão</span>
     <span class="hero-stat" data-i18n="hero_stat_2">Portugal inteiro</span>
     <span class="hero-stat" data-i18n="hero_stat_3">PT · EN · DE · FR</span>
+  </div>
+</section>
+
+<!-- ══════════════════════ PROCESS STRIP ══════════════════════ -->
+<section id="process-strip" style="padding:0;border-bottom:1px solid var(--line);background:var(--surface);">
+  <div class="section-inner" style="padding-top:1.5rem;padding-bottom:1.5rem;">
+    <ol style="display:flex;flex-wrap:wrap;gap:0;list-style:none;counter-reset:step;justify-content:space-between;">
+      <li class="ps-step" data-i18n-ps="ps_1">Pedido</li>
+      <li class="ps-step" data-i18n-ps="ps_2">Medição gratuita</li>
+      <li class="ps-step" data-i18n-ps="ps_3">Orçamento detalhado</li>
+      <li class="ps-step" data-i18n-ps="ps_4">Produção</li>
+      <li class="ps-step" data-i18n-ps="ps_5">Montagem e remoção de entulho</li>
+    </ol>
   </div>
 </section>
 
@@ -454,6 +495,24 @@ footer{padding:3rem 1.75rem 2.5rem;border-top:1px solid var(--line);background:v
   </div>
 </section>
 
+<!-- ══════════════════════ UTPS ══════════════════════ -->
+<section id="utps" class="section">
+  <div class="section-inner">
+    <span class="eyebrow" data-i18n="utp_eyebrow">Porquê a Aira Windows</span>
+    <h2 data-i18n="utp_title">O que nos distingue</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:2.5rem;">
+      <div class="why-item reveal"><svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div class="why-title" data-i18n="utp_1_title">Sistemas europeus de perfil</div><div class="why-desc" data-i18n="utp_1_desc">Perfis de fabricantes europeus certificados — desempenho térmico e durabilidade confirmados por testes independentes.</div></div>
+      <div class="why-item reveal"><svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20M6 6V4M18 6V4"/></svg><div class="why-title" data-i18n="utp_2_title">Duplo e triplo vidro</div><div class="why-desc" data-i18n="utp_2_desc">Duplo ou triplo vidro com câmara de árgon — isolamento térmico Uw ≤ 1,26 W/m²K, em conformidade com o REH português.</div></div>
+      <div class="why-item reveal"><svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div class="why-title" data-i18n="utp_3_title">Proteção marinha anti-corrosão</div><div class="why-desc" data-i18n="utp_3_desc">Alumínio com termolacado ou anodização resistente ao sal e humidade — ideal para a costa algarvia e litoral português.</div></div>
+      <div class="why-item reveal"><svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div class="why-title" data-i18n="utp_4_title">Atendimento em 4 idiomas</div><div class="why-desc" data-i18n="utp_4_desc">Orçamento, instalação e acompanhamento em Português, Inglês, Alemão e Francês — sem intermediários.</div></div>
+      <div class="why-item reveal"><svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div class="why-title" data-i18n="utp_5_title">Estimativa por WhatsApp</div><div class="why-desc" data-i18n="utp_5_desc">Envie fotos das janelas atuais via WhatsApp — damos uma estimativa preliminar em 1–2 dias úteis, sem deslocação.</div></div>
+      <div class="why-item reveal"><svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><div class="why-title" data-i18n="utp_6_title">Desmontagem e remoção de entulho</div><div class="why-desc" data-i18n="utp_6_desc">Retiramos a caixilharia antiga, instalamos a nova e deixamos a obra limpa — sem custos adicionais de remoção de resíduos.</div></div>
+      <div class="why-item reveal"><svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div class="why-title" data-i18n="utp_7_title">PVC pronto em ~3 semanas</div><div class="why-desc" data-i18n="utp_7_desc">Produção na Polónia: PVC ~3 semanas, alumínio ~2,5 meses — até 3× mais rápido que fornecedores locais portugueses.</div></div>
+      <div class="why-item reveal"><svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><div class="why-title" data-i18n="utp_8_title">Medição gratuita em todo o país</div><div class="why-desc" data-i18n="utp_8_desc">Medição presencial gratuita em todo Portugal continental e ilhas — deslocamos o nosso técnico sem custo.</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════════════ WHY ══════════════════════ -->
 <section id="why" class="section">
   <div class="section-inner">
@@ -522,6 +581,103 @@ footer{padding:3rem 1.75rem 2.5rem;border-top:1px solid var(--line);background:v
   </div>
 </section>
 
+<!-- ══════════════════════ B2B ══════════════════════ -->
+<section id="b2b" class="section">
+  <div class="section-inner">
+    <span class="eyebrow" data-i18n="b2b_eyebrow">Para obras e promotores</span>
+    <h2 data-i18n="b2b_title">Janelas para a sua obra</h2>
+    <p class="section-lead" data-i18n="b2b_lead">Trabalhamos com promotores, construtoras e gestores de obra — do projeto de habitação ao edifício comercial.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;" class="b2b-wrap">
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="why-item reveal">
+          <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <div class="why-title" data-i18n="b2b_v1_title">Volumes e prazos</div>
+          <div class="why-desc" data-i18n="b2b_v1_desc">PVC: produção ~2 semanas · Alumínio: produção 6–8 semanas. Capacidade para obras com dezenas a centenas de vãos. Entrega direta em obra incluída.</div>
+        </div>
+        <div class="why-item reveal">
+          <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <div class="why-title" data-i18n="b2b_v2_title">Contrato e documentação</div>
+          <div class="why-desc" data-i18n="b2b_v2_desc">Proposta discriminada por vão com especificações técnicas, certificados de desempenho e documentação para licenciamento. Produção na Polónia certificada.</div>
+        </div>
+        <div class="why-item reveal">
+          <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <div class="why-title" data-i18n="b2b_v3_title">Montagem chave na mão</div>
+          <div class="why-desc" data-i18n="b2b_v3_desc">Equipa própria de montagem, desmontagem e acabamento. Remoção de entulho incluída. Coordenação direta com chefe de obra.</div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1.5px solid var(--steel-soft);border-radius:calc(var(--radius)*2);padding:2rem;display:flex;flex-direction:column;gap:1.2rem;">
+        <span class="eyebrow" data-i18n="b2b_cta_eyebrow">Orçamento de obra</span>
+        <h3 style="font-size:1.3rem;" data-i18n="b2b_cta_title">Enviar projeto</h3>
+        <p style="font-size:0.88rem;color:var(--ink-dim);" data-i18n="b2b_cta_desc">Envie-nos o projeto (PDF, planta ou lista de vãos). Preparamos um orçamento discriminado sem custo nem compromisso.</p>
+        <!-- TODO_ARSENIY: B2B project upload form — currently sends to same webhook with object_type=construcao-nova; consider dedicated webhook or n8n branch -->
+        <a class="btn btn-primary" href="#request" onclick="document.getElementById('ot-new').checked=true; return true;" data-i18n="b2b_cta_btn">Pedir orçamento de obra</a>
+        <a class="btn btn-wa" id="wa-b2b-link" href="#" target="_blank" rel="noopener" data-i18n="b2b_wa">WhatsApp — enviar projeto</a>
+        <p style="font-size:0.78rem;color:var(--ink-muted);" data-i18n="b2b_obra_note"><!-- TODO_ARSENIY: adicionar exemplo de obra real (Obra 78) quando disponível --><em>Referência de obra real disponível mediante pedido.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ PROOF ══════════════════════ -->
+<section id="proof" class="section">
+  <div class="section-inner">
+    <span class="eyebrow" data-i18n="proof_eyebrow">Obras realizadas</span>
+    <h2 data-i18n="proof_title">Antes e depois</h2>
+    <p class="section-lead" data-i18n="proof_lead">Substituição real de janelas — fotos de obra, materiais utilizados e número de vãos instalados.</p>
+
+    <!-- TODO_ARSENIY: substituir cards abaixo por fotos reais de obra (cidade, material, nº de vãos) -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:2.5rem;">
+      <div class="mat-card reveal" style="border:2px dashed var(--line-strong);opacity:0.7;">
+        <div class="mat-body" style="padding:2rem;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🏠</div>
+          <div class="mat-title" style="color:var(--ink-muted);">TODO_ARSENIY</div>
+          <div class="mat-desc">Foto antes / depois · Cidade, material, nº vãos</div>
+        </div>
+      </div>
+      <div class="mat-card reveal" style="border:2px dashed var(--line-strong);opacity:0.7;">
+        <div class="mat-body" style="padding:2rem;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🏢</div>
+          <div class="mat-title" style="color:var(--ink-muted);">TODO_ARSENIY</div>
+          <div class="mat-desc">Foto antes / depois · Cidade, material, nº vãos</div>
+        </div>
+      </div>
+      <div class="mat-card reveal" style="border:2px dashed var(--line-strong);opacity:0.7;">
+        <div class="mat-body" style="padding:2rem;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🏗️</div>
+          <div class="mat-title" style="color:var(--ink-muted);">TODO_ARSENIY</div>
+          <div class="mat-desc">Foto antes / depois · Cidade, material, nº vãos</div>
+        </div>
+      </div>
+      <div class="mat-card reveal" style="border:2px dashed var(--line-strong);opacity:0.7;">
+        <div class="mat-body" style="padding:2rem;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🏖️</div>
+          <div class="mat-title" style="color:var(--ink-muted);">TODO_ARSENIY</div>
+          <div class="mat-desc">Foto antes / depois · Cidade, material, nº vãos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust signals -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;" class="trust-wrap">
+      <div class="why-item reveal" style="text-align:center;align-items:center;">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div class="why-title" data-i18n="proof_t1_title">Garantia de instalação</div>
+        <div class="why-desc"><!-- TODO_ARSENIY: confirmar prazo de garantia e inserir aqui --><em style="color:var(--ink-muted);">TODO_ARSENIY — prazo a confirmar</em></div>
+      </div>
+      <div class="why-item reveal" style="text-align:center;align-items:center;">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <div class="why-title" data-i18n="proof_t2_title">Fabrico na Polónia</div>
+        <div class="why-desc" data-i18n="proof_t2_desc">Produção em fábrica europeia certificada — qualidade controlada antes do envio para Portugal.</div>
+      </div>
+      <div class="why-item reveal" style="text-align:center;align-items:center;">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <div class="why-title" data-i18n="proof_t3_title">Avaliações de clientes</div>
+        <div class="why-desc"><!-- TODO_ARSENIY: adicionar avaliações reais (Google Reviews, Trustpilot ou texto verificado) --><em style="color:var(--ink-muted);">TODO_ARSENIY — avaliações a adicionar</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════════════ GEO ══════════════════════ -->
 <section id="geo" class="section">
   <div class="section-inner">
@@ -531,6 +687,68 @@ footer{padding:3rem 1.75rem 2.5rem;border-top:1px solid var(--line);background:v
       <div class="geo-title" data-i18n="geo_main_title">Portugal continental e ilhas</div>
       <div class="geo-desc" data-i18n="geo_main_desc">Instalação de janelas e portas em todo o território nacional — Algarve, Lisboa, Porto, Centro, Alentejo e ilhas. Coordenamos a visita de medição independentemente da localização do imóvel.</div>
       <div class="geo-extra" data-i18n="geo_extra">Também fornecemos e enviamos janelas e portas para a Alemanha e Espanha — entrega direta em obra ou armazém.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ PRECO ══════════════════════ -->
+<section id="preco" class="section">
+  <div class="section-inner">
+    <span class="eyebrow" data-i18n="faq_eyebrow">Quanto custa?</span>
+    <h2 data-i18n="faq_title">Quanto custa trocar as janelas?</h2>
+    <p class="section-lead" data-i18n="faq_lead">O preço depende de vários fatores. Sem visita ao local, não é possível dar um valor definitivo — mas podemos explicar o que influencia o orçamento.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem;" class="preco-wrap">
+      <div class="why-item reveal" style="flex-direction:column;">
+        <div class="why-title" data-i18n="preco_1_title">Número e dimensão dos vãos</div>
+        <div class="why-desc" data-i18n="preco_1_desc">Uma moradia com 10–15 janelas e 1–2 portas é o projeto mais comum. Vãos maiores (HS, panorâmicos) custam mais por unidade.</div>
+      </div>
+      <div class="why-item reveal" style="flex-direction:column;">
+        <div class="why-title" data-i18n="preco_2_title">Material escolhido</div>
+        <div class="why-desc" data-i18n="preco_2_desc">PVC é a opção mais económica. Alumínio com corte térmico fica 30–60% acima. Madeira maciça é a mais cara mas tem a maior durabilidade.</div>
+      </div>
+      <div class="why-item reveal" style="flex-direction:column;">
+        <div class="why-title" data-i18n="preco_3_title">Especificação do vidro</div>
+        <div class="why-desc" data-i18n="preco_3_desc">Duplo standard, controlo solar (south/west Algarve), ou triplo para desempenho máximo — cada upgrade tem impacto no preço final.</div>
+      </div>
+      <div class="why-item reveal" style="flex-direction:column;">
+        <div class="why-title" data-i18n="preco_4_title">Acesso e acabamento</div>
+        <div class="why-desc" data-i18n="preco_4_desc">Andaime, ombreiras profundas ou acabamentos especiais (RAL específico, anodização) afetam o custo de instalação.</div>
+      </div>
+    </div>
+    <!-- FAQ accordion -->
+    <div style="margin-top:2.5rem;" id="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" data-i18n="faq_q1">Qual o prazo de entrega e instalação?</button>
+        <div class="faq-a" data-i18n="faq_a1">PVC: ~3 semanas (2 fabrico + 1 transporte). Alumínio: ~2,5 meses (6–8 semanas fabrico + 2–4 transporte). Instalação in situ: 2–3 dias para uma moradia típica. Comparação: fornecedores locais demoram tipicamente 3–6 meses.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" data-i18n="faq_q2">O desmonte e remoção de entulho estão incluídos?</button>
+        <div class="faq-a" data-i18n="faq_a2">Sim. O serviço chave na mão inclui desmontagem da caixilharia antiga, fornecimento e instalação da nova, acabamento de ombreiras, vedação e remoção de todos os resíduos. Sem custos extra.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" data-i18n="faq_q3">Conseguem dar uma estimativa por WhatsApp sem visita?</button>
+        <div class="faq-a" data-i18n="faq_a3">Sim — envie fotos das janelas atuais com medidas aproximadas via WhatsApp (+351 936 800 000). Damos uma estimativa não vinculativa em 1–2 dias úteis. Para orçamento final é necessária medição presencial.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" data-i18n="faq_q4">Que vidro escolher no Algarve?</button>
+        <div class="faq-a" data-i18n="faq_a4">Para janelas a sul e poente: vidro duplo com controlo solar (low-e, fator solar ~0,35) — reduz significativamente o sobreaquecimento no verão. Para norte: duplo standard 6+16+6 com árgon é suficiente. Triplo disponível para desempenho máximo.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" data-i18n="faq_q5">Trabalham em todo Portugal?</button>
+        <div class="faq-a" data-i18n="faq_a5">Sim. Instalação em todo o território nacional — Algarve, Lisboa, Porto, Centro, Alentejo e ilhas. Coordenamos a visita de medição independentemente da localização. Para fornecimento sem instalação também servimos Alemanha e Espanha.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" data-i18n="faq_q6">O que é uma janela de alumínio com corte térmico?</button>
+        <div class="faq-a" data-i18n="faq_a6">Uma janela de alumínio com corte térmico tem uma barreira de poliamida de baixa condutividade inserida entre as faces interior e exterior do perfil — reduz drasticamente a transferência de calor. Atinge valores Uw de 1,0–1,4 W/m²K, cumprindo o requisito do REH (≤ 1,26 W/m²K).</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" data-i18n="faq_q7">Qual material é melhor para a costa algarvia?</button>
+        <div class="faq-a" data-i18n="faq_a7">Alumínio com termolacado ou anodização é a escolha mais popular em zonas costeiras — impermeável à corrosão por sal, sem necessidade de manutenção, e adequado à arquitetura contemporânea. PVC de alta qualidade também resiste à corrosão. Madeira indicada para imóveis de caráter tradicional.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false" data-i18n="faq_q8">Como pedir medição gratuita?</button>
+        <div class="faq-a" data-i18n="faq_a8">Ligue para +351 308 800 687, envie WhatsApp para +351 936 800 000 (fotos bem-vindas para estimativa prévia), ou preencha o formulário em aira-ai.net/windows. Medição e orçamento gratuitos e sem compromisso.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -558,6 +776,32 @@ footer{padding:3rem 1.75rem 2.5rem;border-top:1px solid var(--line);background:v
                 <div class="interest-opt"><input type="checkbox" name="products" id="p-sliding" value="sistemas-deslizantes"><label class="interest-label" for="p-sliding" data-i18n="f_p_sliding">Sistemas deslizantes</label></div>
                 <div class="interest-opt"><input type="checkbox" name="products" id="p-mosquito" value="mosquiteiras"><label class="interest-label" for="p-mosquito" data-i18n="f_p_mosquito">Mosquiteiras</label></div>
                 <div class="interest-opt"><input type="checkbox" name="products" id="p-shutters" value="estores"><label class="interest-label" for="p-shutters" data-i18n="f_p_shutters">Estores</label></div>
+              </div>
+            </div>
+            <!-- Qualifying fields added for KissMyAds campaign 15.12.2026 -->
+            <div class="form-field full">
+              <label class="form-label" data-i18n="f_object_type_label">Tipo de imóvel</label>
+              <div class="interest-group">
+                <div class="interest-opt"><input type="radio" name="object_type" id="ot-apt" value="apartamento"><label class="interest-label" for="ot-apt" data-i18n="f_ot_apt">Apartamento</label></div>
+                <div class="interest-opt"><input type="radio" name="object_type" id="ot-house" value="moradia"><label class="interest-label" for="ot-house" data-i18n="f_ot_house">Moradia</label></div>
+                <div class="interest-opt"><input type="radio" name="object_type" id="ot-new" value="construcao-nova"><label class="interest-label" for="ot-new" data-i18n="f_ot_new">Construção nova / obra</label></div>
+                <div class="interest-opt"><input type="radio" name="object_type" id="ot-com" value="comercial"><label class="interest-label" for="ot-com" data-i18n="f_ot_com">Comercial</label></div>
+              </div>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" data-i18n="f_qty_range_label">Quantidade de janelas e portas</label>
+              <div class="interest-group">
+                <div class="interest-opt"><input type="radio" name="qty_range" id="qr-s" value="1-3"><label class="interest-label" for="qr-s">1–3</label></div>
+                <div class="interest-opt"><input type="radio" name="qty_range" id="qr-m" value="4-10"><label class="interest-label" for="qr-m">4–10</label></div>
+                <div class="interest-opt"><input type="radio" name="qty_range" id="qr-l" value="10+"><label class="interest-label" for="qr-l">10+</label></div>
+              </div>
+            </div>
+            <div class="form-field full">
+              <label class="form-label" data-i18n="f_timeline_label">Quando precisa?</label>
+              <div class="interest-group">
+                <div class="interest-opt"><input type="radio" name="timeline" id="tl-now" value="este-mes"><label class="interest-label" for="tl-now" data-i18n="f_tl_now">Este mês</label></div>
+                <div class="interest-opt"><input type="radio" name="timeline" id="tl-soon" value="1-3-meses"><label class="interest-label" for="tl-soon" data-i18n="f_tl_soon">1–3 meses</label></div>
+                <div class="interest-opt"><input type="radio" name="timeline" id="tl-info" value="apenas-a-consultar"><label class="interest-label" for="tl-info" data-i18n="f_tl_info">Apenas a consultar preço</label></div>
               </div>
             </div>
             <div class="form-field full">
@@ -617,6 +861,10 @@ footer{padding:3rem 1.75rem 2.5rem;border-top:1px solid var(--line);background:v
         <button class="lang-btn" onclick="setLang('fr')">FR</button>
       </div>
       <div class="footer-powered">powered by Aira</div>
+      <div style="display:flex;gap:0.8rem;margin-top:0.3rem;">
+        <a href="TODO_ARSENIY_INSTAGRAM" target="_blank" rel="noopener" aria-label="Instagram" style="color:var(--ink-muted);font-size:0.78rem;">Instagram</a>
+        <a href="TODO_ARSENIY_FACEBOOK" target="_blank" rel="noopener" aria-label="Facebook" style="color:var(--ink-muted);font-size:0.78rem;">Facebook</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -693,7 +941,51 @@ pt:{
   aside_desc:'Ligue-nos ou envie uma mensagem WhatsApp com fotos das janelas atuais. Dizemos-lhe o que é possível e damos uma estimativa antes da visita.',
   aside_phone:'+351 308 800 687',aside_wa:'WhatsApp',aside_email:'Escrever um email',
   footer_legal:'Aira Windows · Horizonte Solene Lda · Algarve, Portugal · info@aira-ai.net',
-  footer_services_label:'Aira Home · 5 serviços'
+  footer_services_label:'Aira Home · 5 serviços',
+  // Process strip
+  ps_1:'Pedido',ps_2:'Medição gratuita',ps_3:'Orçamento detalhado',ps_4:'Produção',ps_5:'Montagem e remoção de entulho',
+  // UTPs
+  utp_eyebrow:'Porquê a Aira Windows',utp_title:'O que nos distingue',
+  utp_1_title:'Sistemas europeus de perfil',utp_1_desc:'Perfis de fabricantes europeus certificados — desempenho térmico e durabilidade confirmados por testes independentes.',
+  utp_2_title:'Duplo e triplo vidro',utp_2_desc:'Duplo ou triplo vidro com câmara de árgon — isolamento térmico Uw ≤ 1,26 W/m²K, em conformidade com o REH português.',
+  utp_3_title:'Proteção marinha anti-corrosão',utp_3_desc:'Alumínio com termolacado ou anodização resistente ao sal e humidade — ideal para a costa algarvia e litoral português.',
+  utp_4_title:'Atendimento em 4 idiomas',utp_4_desc:'Orçamento, instalação e acompanhamento em Português, Inglês, Alemão e Francês — sem intermediários.',
+  utp_5_title:'Estimativa por WhatsApp',utp_5_desc:'Envie fotos das janelas atuais via WhatsApp — damos uma estimativa preliminar em 1–2 dias úteis, sem deslocação.',
+  utp_6_title:'Desmontagem e remoção de entulho',utp_6_desc:'Retiramos a caixilharia antiga, instalamos a nova e deixamos a obra limpa — sem custos adicionais de remoção de resíduos.',
+  utp_7_title:'PVC pronto em ~3 semanas',utp_7_desc:'Produção na Polónia: PVC ~3 semanas, alumínio ~2,5 meses — até 3× mais rápido que fornecedores locais portugueses.',
+  utp_8_title:'Medição gratuita em todo o país',utp_8_desc:'Medição presencial gratuita em todo Portugal continental e ilhas — deslocamos o nosso técnico sem custo.',
+  // B2B
+  b2b_eyebrow:'Para obras e promotores',b2b_title:'Janelas para a sua obra',b2b_lead:'Trabalhamos com promotores, construtoras e gestores de obra — do projeto de habitação ao edifício comercial.',
+  b2b_v1_title:'Volumes e prazos',b2b_v1_desc:'PVC: produção ~2 semanas · Alumínio: produção 6–8 semanas. Capacidade para obras com dezenas a centenas de vãos. Entrega direta em obra incluída.',
+  b2b_v2_title:'Contrato e documentação',b2b_v2_desc:'Proposta discriminada por vão com especificações técnicas, certificados de desempenho e documentação para licenciamento. Produção na Polónia certificada.',
+  b2b_v3_title:'Montagem chave na mão',b2b_v3_desc:'Equipa própria de montagem, desmontagem e acabamento. Remoção de entulho incluída. Coordenação direta com chefe de obra.',
+  b2b_cta_eyebrow:'Orçamento de obra',b2b_cta_title:'Enviar projeto',b2b_cta_desc:'Envie-nos o projeto (PDF, planta ou lista de vãos). Preparamos um orçamento discriminado sem custo nem compromisso.',
+  b2b_cta_btn:'Pedir orçamento de obra',b2b_wa:'WhatsApp — enviar projeto',b2b_obra_note:'Referência de obra real disponível mediante pedido.',
+  // Proof
+  proof_eyebrow:'Obras realizadas',proof_title:'Antes e depois',proof_lead:'Substituição real de janelas — fotos de obra, materiais utilizados e número de vãos instalados.',
+  proof_t1_title:'Garantia de instalação',
+  proof_t2_title:'Fabrico na Polónia',proof_t2_desc:'Produção em fábrica europeia certificada — qualidade controlada antes do envio para Portugal.',
+  proof_t3_title:'Avaliações de clientes',
+  // Price/FAQ
+  faq_eyebrow:'Quanto custa?',faq_title:'Quanto custa trocar as janelas?',faq_lead:'O preço depende de vários fatores. Sem visita ao local, não é possível dar um valor definitivo — mas podemos explicar o que influencia o orçamento.',
+  preco_1_title:'Número e dimensão dos vãos',preco_1_desc:'Uma moradia com 10–15 janelas e 1–2 portas é o projeto mais comum. Vãos maiores (HS, panorâmicos) custam mais por unidade.',
+  preco_2_title:'Material escolhido',preco_2_desc:'PVC é a opção mais económica. Alumínio com corte térmico fica 30–60% acima. Madeira maciça é a mais cara mas tem a maior durabilidade.',
+  preco_3_title:'Especificação do vidro',preco_3_desc:'Duplo standard, controlo solar (south/west Algarve), ou triplo para desempenho máximo — cada upgrade tem impacto no preço final.',
+  preco_4_title:'Acesso e acabamento',preco_4_desc:'Andaime, ombreiras profundas ou acabamentos especiais (RAL específico, anodização) afetam o custo de instalação.',
+  faq_q1:'Qual o prazo de entrega e instalação?',faq_a1:'PVC: ~3 semanas (2 fabrico + 1 transporte). Alumínio: ~2,5 meses (6–8 semanas fabrico + 2–4 transporte). Instalação in situ: 2–3 dias para uma moradia típica. Comparação: fornecedores locais demoram tipicamente 3–6 meses.',
+  faq_q2:'O desmonte e remoção de entulho estão incluídos?',faq_a2:'Sim. O serviço chave na mão inclui desmontagem da caixilharia antiga, fornecimento e instalação da nova, acabamento de ombreiras, vedação e remoção de todos os resíduos. Sem custos extra.',
+  faq_q3:'Conseguem dar uma estimativa por WhatsApp sem visita?',faq_a3:'Sim — envie fotos das janelas atuais com medidas aproximadas via WhatsApp (+351 936 800 000). Damos uma estimativa não vinculativa em 1–2 dias úteis. Para orçamento final é necessária medição presencial.',
+  faq_q4:'Que vidro escolher no Algarve?',faq_a4:'Para janelas a sul e poente: vidro duplo com controlo solar (low-e, fator solar ~0,35) — reduz significativamente o sobreaquecimento no verão. Para norte: duplo standard 6+16+6 com árgon é suficiente. Triplo disponível para desempenho máximo.',
+  faq_q5:'Trabalham em todo Portugal?',faq_a5:'Sim. Instalação em todo o território nacional — Algarve, Lisboa, Porto, Centro, Alentejo e ilhas. Coordenamos a visita de medição independentemente da localização. Para fornecimento sem instalação também servimos Alemanha e Espanha.',
+  faq_q6:'O que é uma janela de alumínio com corte térmico?',faq_a6:'Uma janela de alumínio com corte térmico tem uma barreira de poliamida de baixa condutividade inserida entre as faces interior e exterior do perfil — reduz drasticamente a transferência de calor. Atinge valores Uw de 1,0–1,4 W/m²K, cumprindo o requisito do REH (≤ 1,26 W/m²K).',
+  faq_q7:'Qual material é melhor para a costa algarvia?',faq_a7:'Alumínio com termolacado ou anodização é a escolha mais popular em zonas costeiras — impermeável à corrosão por sal, sem necessidade de manutenção, e adequado à arquitetura contemporânea. PVC de alta qualidade também resiste à corrosão. Madeira indicada para imóveis de caráter tradicional.',
+  faq_q8:'Como pedir medição gratuita?',faq_a8:'Ligue para +351 308 800 687, envie WhatsApp para +351 936 800 000 (fotos bem-vindas para estimativa prévia), ou preencha o formulário em aira-ai.net/windows. Medição e orçamento gratuitos e sem compromisso.',
+  // Form new fields
+  f_object_type_label:'Tipo de imóvel',
+  f_ot_apt:'Apartamento',f_ot_house:'Moradia',f_ot_new:'Construção nova / obra',f_ot_com:'Comercial',
+  f_qty_range_label:'Quantidade de janelas e portas',
+  f_timeline_label:'Quando precisa?',
+  f_tl_now:'Este mês',f_tl_soon:'1–3 meses',f_tl_info:'Apenas a consultar preço'
 },
 en:{
   nav_cta:'Free survey',
@@ -762,7 +1054,45 @@ en:{
   aside_desc:'Call us or send a WhatsApp with photos of your current windows. We\'ll tell you what\'s possible and give an estimate before the visit.',
   aside_phone:'+351 308 800 687',aside_wa:'WhatsApp',aside_email:'Write an email',
   footer_legal:'Aira Windows · Horizonte Solene Lda · Algarve, Portugal · info@aira-ai.net',
-  footer_services_label:'Aira Home · 5 services'
+  footer_services_label:'Aira Home · 5 services',
+  ps_1:'Request',ps_2:'Free survey',ps_3:'Detailed quote',ps_4:'Manufacture',ps_5:'Installation & waste removal',
+  utp_eyebrow:'Why Aira Windows',utp_title:'What sets us apart',
+  utp_1_title:'European profile systems',utp_1_desc:'Profiles from certified European manufacturers — thermal performance and durability validated by independent tests.',
+  utp_2_title:'Double & triple glazing',utp_2_desc:'Double or triple glazing with argon fill — Uw ≤ 1.26 W/m²K, meeting Portuguese REH renovation requirements.',
+  utp_3_title:'Marine anti-corrosion protection',utp_3_desc:'Aluminium with powder-coat or anodised finish resistant to salt and humidity — ideal for the Algarve coast and Portuguese shoreline.',
+  utp_4_title:'Service in 4 languages',utp_4_desc:'Survey, quote, installation and aftercare in English, Portuguese, German and French — no intermediaries.',
+  utp_5_title:'WhatsApp estimate',utp_5_desc:'Send photos of your current windows via WhatsApp — we provide a preliminary estimate within 1–2 working days, no visit needed.',
+  utp_6_title:'Removal & waste clearance',utp_6_desc:'We remove the old frames, install the new ones and leave the site clean — waste removal included at no extra charge.',
+  utp_7_title:'PVC ready in ~3 weeks',utp_7_desc:'Made in Poland: PVC ~3 weeks, aluminium ~2.5 months — up to 3× faster than local Portuguese suppliers.',
+  utp_8_title:'Free survey nationwide',utp_8_desc:'Free on-site survey across all of mainland Portugal and the islands — we send our technician at no cost.',
+  b2b_eyebrow:'For developers & builders',b2b_title:'Windows for your project',b2b_lead:'We work with developers, construction companies and site managers — from housing projects to commercial buildings.',
+  b2b_v1_title:'Volume & lead times',b2b_v1_desc:'PVC: manufacture ~2 weeks · Aluminium: manufacture 6–8 weeks. Capacity for projects with dozens to hundreds of openings. Direct site delivery included.',
+  b2b_v2_title:'Contract & documentation',b2b_v2_desc:'Itemised proposal per opening with technical specs, performance certificates and licensing documentation. Certified Polish manufacturer.',
+  b2b_v3_title:'Full turnkey installation',b2b_v3_desc:'Own installation crew for fitting, removal and finishing. Waste removal included. Direct coordination with site manager.',
+  b2b_cta_eyebrow:'Project quote',b2b_cta_title:'Send your project',b2b_cta_desc:'Send us your project (PDF, floor plan or opening schedule). We prepare an itemised quote at no cost or obligation.',
+  b2b_cta_btn:'Request project quote',b2b_wa:'WhatsApp — send project',b2b_obra_note:'Real project reference available on request.',
+  proof_eyebrow:'Completed projects',proof_title:'Before & after',proof_lead:'Real window replacements — project photos, materials used and number of openings installed.',
+  proof_t1_title:'Installation warranty',
+  proof_t2_title:'Made in Poland',proof_t2_desc:'Produced in a certified European factory — quality-checked before shipment to Portugal.',
+  proof_t3_title:'Customer reviews',
+  faq_eyebrow:'How much does it cost?',faq_title:'How much does window replacement cost?',faq_lead:'The price depends on several factors. Without an on-site visit it is not possible to give a definitive price — but we can explain what drives the quote.',
+  preco_1_title:'Number and size of openings',preco_1_desc:'A typical house with 10–15 windows and 1–2 doors is the most common project. Larger openings (HS, panoramic) cost more per unit.',
+  preco_2_title:'Material chosen',preco_2_desc:'PVC is the most economical option. Thermally-broken aluminium runs 30–60% higher. Solid timber is the most expensive but has the longest lifespan.',
+  preco_3_title:'Glazing specification',preco_3_desc:'Standard double, solar-control (south/west Algarve), or triple glazing for maximum performance — each upgrade affects the final price.',
+  preco_4_title:'Access and finishing',preco_4_desc:'Scaffolding, deep reveals or special finishes (specific RAL, anodising) affect installation cost.',
+  faq_q1:'What is the lead time for delivery and installation?',faq_a1:'PVC: ~3 weeks (2 manufacture + 1 shipping). Aluminium: ~2.5 months (6–8 weeks manufacture + 2–4 weeks shipping). On-site installation: 2–3 days for a typical house. Local Portuguese suppliers typically take 3–6 months.',
+  faq_q2:'Is removal of old windows and waste clearance included?',faq_a2:'Yes. The full turnkey service includes: demolition and removal of old frames, supply and installation of new windows, sill finishing, mastic sealing, and removal of all old frames and packaging from site. No extra charges.',
+  faq_q3:'Can you give an estimate by WhatsApp without a site visit?',faq_a3:'Yes — send photos of your existing windows with approximate dimensions via WhatsApp (+351 936 800 000). We provide a non-binding estimate within 1–2 working days. An on-site survey is needed for a binding quote.',
+  faq_q4:'What glazing should I choose for Algarve properties?',faq_a4:'For south- and west-facing windows: solar-control low-e double glazing (g-value ~0.35) significantly reduces summer overheating. For north-facing windows, standard 6+16+6 argon double glazing is sufficient. Triple glazing available for maximum energy performance.',
+  faq_q5:'Do you work across all of Portugal?',faq_a5:'Yes. Installation across the whole country — Algarve, Lisbon, Porto, Centro, Alentejo and the islands. We coordinate the survey visit wherever the property is located. We also supply windows without installation to Germany and Spain.',
+  faq_q6:'What is a thermally-broken aluminium window?',faq_a6:'A thermally-broken aluminium frame has a low-conductivity polyamide barrier between the inner and outer aluminium sections, dramatically reducing heat transfer. It achieves Uw values of 1.0–1.4 W/m²K, meeting the Portuguese REH renovation requirement of Uw ≤ 1.26 W/m²K.',
+  faq_q7:'Which material is best for the Algarve coast?',faq_a7:'Thermally-broken aluminium with powder-coat or anodised finish is the most popular choice for coastal properties — impervious to salt-spray corrosion, maintenance-free, and suited to contemporary architecture. High-quality PVC is also corrosion-resistant. Timber suits traditional or heritage properties.',
+  faq_q8:'How do I request a free survey?',faq_a8:'Call +351 308 800 687, send a WhatsApp to +351 936 800 000 (photos welcome for a preliminary estimate), or fill in the form at aira-ai.net/windows. Survey and quote are free and without obligation.',
+  f_object_type_label:'Property type',
+  f_ot_apt:'Apartment',f_ot_house:'House',f_ot_new:'New build / construction',f_ot_com:'Commercial',
+  f_qty_range_label:'Number of windows and doors',
+  f_timeline_label:'When do you need it?',
+  f_tl_now:'This month',f_tl_soon:'1–3 months',f_tl_info:'Just exploring prices'
 },
 de:{
   nav_cta:'Kostenloses Aufmaß',
@@ -831,7 +1161,45 @@ de:{
   aside_desc:'Rufen Sie uns an oder schicken Sie eine WhatsApp-Nachricht mit Fotos Ihrer aktuellen Fenster. Wir sagen Ihnen, was möglich ist und geben eine Schätzung vor dem Besuch.',
   aside_phone:'+351 308 800 687',aside_wa:'WhatsApp',aside_email:'E-Mail schreiben',
   footer_legal:'Aira Windows · Horizonte Solene Lda · Algarve, Portugal · info@aira-ai.net',
-  footer_services_label:'Aira Home · 5 Dienste'
+  footer_services_label:'Aira Home · 5 Dienste',
+  ps_1:'Anfrage',ps_2:'Kostenloses Aufmaß',ps_3:'Detailliertes Angebot',ps_4:'Fertigung',ps_5:'Montage und Entsorgung',
+  utp_eyebrow:'Warum Aira Windows',utp_title:'Was uns auszeichnet',
+  utp_1_title:'Europäische Profilsysteme',utp_1_desc:'Profile von zertifizierten europäischen Herstellern — Wärmeschutz und Langlebigkeit durch unabhängige Tests bestätigt.',
+  utp_2_title:'Doppel- und Dreifachverglasung',utp_2_desc:'Doppel- oder Dreifachverglasung mit Argonfüllung — Wärmedämmung Uw ≤ 1,26 W/m²K, konform mit dem portugiesischen REH.',
+  utp_3_title:'Meereswasser-Korrosionsschutz',utp_3_desc:'Aluminium mit Pulverbeschichtung oder Eloxierung — salz- und feuchtigkeitsbeständig, ideal für die Algarve-Küste.',
+  utp_4_title:'Betreuung in 4 Sprachen',utp_4_desc:'Angebot, Montage und Nachbetreuung auf Englisch, Portugiesisch, Deutsch und Französisch — keine Mittler.',
+  utp_5_title:'Kostenvoranschlag per WhatsApp',utp_5_desc:'Fotos der aktuellen Fenster per WhatsApp senden — wir geben einen unverbindlichen Kostenvoranschlag in 1–2 Werktagen, ohne Besichtigung.',
+  utp_6_title:'Ausbau und Entsorgung',utp_6_desc:'Wir bauen die alten Rahmen aus, montieren die neuen und hinterlassen die Baustelle sauber — Entsorgung ohne Aufpreis.',
+  utp_7_title:'PVC fertig in ~3 Wochen',utp_7_desc:'Herstellung in Polen: PVC ~3 Wochen, Aluminium ~2,5 Monate — bis zu 3× schneller als lokale portugiesische Anbieter.',
+  utp_8_title:'Kostenloses Aufmaß landesweit',utp_8_desc:'Kostenloses Aufmaß in ganz Portugal (Festland und Inseln) — wir schicken unseren Techniker ohne Extrakosten.',
+  b2b_eyebrow:'Für Bauträger & Baufirmen',b2b_title:'Fenster für Ihr Bauprojekt',b2b_lead:'Wir arbeiten mit Bauträgern, Baufirmen und Bauprojektleitern — vom Wohnprojekt bis zum Gewerbebau.',
+  b2b_v1_title:'Mengen und Lieferzeiten',b2b_v1_desc:'PVC: Fertigung ~2 Wochen · Aluminium: Fertigung 6–8 Wochen. Kapazität für Projekte mit Dutzenden bis Hunderten von Öffnungen. Direktlieferung zur Baustelle inklusive.',
+  b2b_v2_title:'Vertrag und Dokumentation',b2b_v2_desc:'Detailliertes Angebot je Öffnung mit technischen Spezifikationen, Leistungsnachweisen und Genehmigungsunterlagen. Zertifizierter polnischer Hersteller.',
+  b2b_v3_title:'Komplettmontage',b2b_v3_desc:'Eigenes Montageteam für Einbau, Ausbau und Fertigstellung. Entsorgung inklusive. Direkte Abstimmung mit dem Bauleiter.',
+  b2b_cta_eyebrow:'Projektangebot',b2b_cta_title:'Projekt einsenden',b2b_cta_desc:'Senden Sie uns Ihr Projekt (PDF, Grundriss oder Öffnungsaufstellung). Wir erstellen ein detailliertes Angebot kostenlos und unverbindlich.',
+  b2b_cta_btn:'Projektangebot anfragen',b2b_wa:'WhatsApp — Projekt senden',b2b_obra_note:'Referenzprojekt auf Anfrage verfügbar.',
+  proof_eyebrow:'Abgeschlossene Projekte',proof_title:'Vorher und nachher',proof_lead:'Reale Fenstererneuerungen — Bauprojektfotos, verwendete Materialien und Anzahl der eingebauten Öffnungen.',
+  proof_t1_title:'Montagegarantie',
+  proof_t2_title:'Herstellung in Polen',proof_t2_desc:'Produktion in einer zertifizierten europäischen Fabrik — Qualitätsprüfung vor dem Versand nach Portugal.',
+  proof_t3_title:'Kundenbewertungen',
+  faq_eyebrow:'Was kostet es?',faq_title:'Was kostet ein Fenstertausch?',faq_lead:'Der Preis hängt von mehreren Faktoren ab. Ohne Vor-Ort-Besichtigung ist kein verbindlicher Preis möglich — aber wir erklären, was das Angebot beeinflusst.',
+  preco_1_title:'Anzahl und Größe der Öffnungen',preco_1_desc:'Ein typisches Haus mit 10–15 Fenstern und 1–2 Türen ist das häufigste Projekt. Größere Öffnungen (HS, Panorama) kosten mehr pro Einheit.',
+  preco_2_title:'Gewähltes Material',preco_2_desc:'PVC ist die günstigste Option. Thermisch gebrochenes Aluminium liegt 30–60% höher. Massivholz ist am teuersten, hat aber die längste Lebensdauer.',
+  preco_3_title:'Verglasung',preco_3_desc:'Standard-Doppelverglasung, Sonnenschutzverglasung (Süd/West Algarve) oder Dreifachverglasung für maximale Leistung — jedes Upgrade beeinflusst den Endpreis.',
+  preco_4_title:'Zugang und Fertigstellung',preco_4_desc:'Gerüst, tiefe Laibungen oder Sonderoberflächen (spezifisches RAL, Eloxierung) beeinflussen die Montagekosten.',
+  faq_q1:'Wie lang sind Lieferzeit und Montage?',faq_a1:'PVC: ~3 Wochen (2 Fertigung + 1 Transport). Aluminium: ~2,5 Monate (6–8 Wochen Fertigung + 2–4 Wochen Transport). Montage vor Ort: 2–3 Tage für ein typisches Haus. Lokale portugiesische Anbieter brauchen typischerweise 3–6 Monate.',
+  faq_q2:'Sind Ausbau und Entsorgung inklusive?',faq_a2:'Ja. Der Komplettservice umfasst: Ausbau der alten Rahmen, Lieferung und Montage neuer Fenster, Laibungsanschluss, Abdichtung und Entsorgung aller Altrahmen und Verpackungen. Keine Extrakosten.',
+  faq_q3:'Können Sie per WhatsApp eine Schätzung ohne Besichtigung geben?',faq_a3:'Ja — Fotos der vorhandenen Fenster mit ungefähren Maßen per WhatsApp (+351 936 800 000) schicken. Wir geben eine unverbindliche Schätzung in 1–2 Werktagen. Für ein verbindliches Angebot ist ein Aufmaß vor Ort erforderlich.',
+  faq_q4:'Welche Verglasung für die Algarve?',faq_a4:'Für süd- und westexponierte Fenster: Sonnenschutzglas (Low-E, g-Wert ~0,35) reduziert die Sommerüberhitzung deutlich. Für Nordfenster: Standard-Doppelverglasung 6+16+6 mit Argon ausreichend. Dreifachverglasung für maximale Energieeffizienz verfügbar.',
+  faq_q5:'Arbeiten Sie in ganz Portugal?',faq_a5:'Ja. Montage im gesamten Staatsgebiet — Algarve, Lissabon, Porto, Centro, Alentejo und Inseln. Wir koordinieren den Aufmaßtermin unabhängig vom Standort. Fensterlieferung ohne Montage auch nach Deutschland und Spanien.',
+  faq_q6:'Was ist ein thermisch gebrochenes Aluminiumfenster?',faq_a6:'Ein thermisch gebrochener Aluminiumrahmen hat eine Polyamid-Barriere niedriger Leitfähigkeit zwischen den Innen- und Außenabschnitten — reduziert die Wärmeübertragung drastisch. Uw-Werte von 1,0–1,4 W/m²K, konform mit dem portugiesischen REH (≤ 1,26 W/m²K).',
+  faq_q7:'Welches Material für die Algarve-Küste?',faq_a7:'Aluminium mit Pulverbeschichtung oder Eloxierung ist an Küstenstandorten am beliebtesten — salz- und meerwasserbeständig, wartungsfrei, für zeitgenössische Architektur geeignet. Hochwertig-PVC ist ebenfalls korrosionsbeständig. Holz für traditionelle oder denkmalgeschützte Objekte.',
+  faq_q8:'Wie beantrage ich ein kostenloses Aufmaß?',faq_a8:'Rufen Sie +351 308 800 687 an, schreiben Sie per WhatsApp an +351 936 800 000 (Fotos willkommen für eine Vorabschätzung), oder füllen Sie das Formular auf aira-ai.net/windows aus. Aufmaß und Angebot kostenlos und unverbindlich.',
+  f_object_type_label:'Objektart',
+  f_ot_apt:'Wohnung',f_ot_house:'Haus',f_ot_new:'Neubau / Bauprojekt',f_ot_com:'Gewerblich',
+  f_qty_range_label:'Anzahl Fenster und Türen',
+  f_timeline_label:'Wann benötigen Sie es?',
+  f_tl_now:'Diesen Monat',f_tl_soon:'1–3 Monate',f_tl_info:'Nur Preise erkunden'
 },
 fr:{
   nav_cta:'Prise de mesures gratuite',
@@ -900,7 +1268,45 @@ fr:{
   aside_desc:'Appelez-nous ou envoyez un message WhatsApp avec des photos de vos fenêtres actuelles. Nous vous dirons ce qui est possible et vous donnerons une estimation avant la visite.',
   aside_phone:'+351 308 800 687',aside_wa:'WhatsApp',aside_email:'Écrire un e-mail',
   footer_legal:'Aira Windows · Horizonte Solene Lda · Algarve, Portugal · info@aira-ai.net',
-  footer_services_label:'Aira Home · 5 services'
+  footer_services_label:'Aira Home · 5 services',
+  ps_1:'Demande',ps_2:'Prise de mesures gratuite',ps_3:'Devis détaillé',ps_4:'Fabrication',ps_5:'Pose et évacuation des gravats',
+  utp_eyebrow:'Pourquoi Aira Windows',utp_title:'Ce qui nous distingue',
+  utp_1_title:'Systèmes de profilés européens',utp_1_desc:'Profilés de fabricants européens certifiés — performances thermiques et durabilité validées par des tests indépendants.',
+  utp_2_title:'Double et triple vitrage',utp_2_desc:'Double ou triple vitrage à remplissage argon — isolation thermique Uw ≤ 1,26 W/m²K, conforme au REH portugais.',
+  utp_3_title:'Protection marine anti-corrosion',utp_3_desc:'Aluminium thermolaqué ou anodisé résistant au sel et à l\'humidité — idéal pour le littoral de l\'Algarve.',
+  utp_4_title:'Service en 4 langues',utp_4_desc:'Devis, pose et suivi en Français, Portugais, Anglais et Allemand — sans intermédiaires.',
+  utp_5_title:'Estimation par WhatsApp',utp_5_desc:'Envoyez des photos de vos fenêtres actuelles via WhatsApp — nous donnons une estimation préliminaire en 1–2 jours ouvrés, sans déplacement.',
+  utp_6_title:'Dépose et évacuation des gravats',utp_6_desc:'Nous déposons les anciens châssis, posons les nouveaux et laissons le chantier propre — évacuation des déchets incluse sans supplément.',
+  utp_7_title:'PVC prêt en ~3 semaines',utp_7_desc:'Fabrication en Pologne : PVC ~3 semaines, aluminium ~2,5 mois — jusqu\'à 3× plus rapide que les fournisseurs locaux portugais.',
+  utp_8_title:'Prise de mesures gratuite partout',utp_8_desc:'Prise de mesures gratuite dans tout le Portugal continental et les îles — nous envoyons notre technicien sans frais.',
+  b2b_eyebrow:'Pour promoteurs et constructeurs',b2b_title:'Fenêtres pour votre chantier',b2b_lead:'Nous travaillons avec les promoteurs, les entreprises de construction et les maîtres d\'œuvre — du projet résidentiel à l\'immeuble commercial.',
+  b2b_v1_title:'Volumes et délais',b2b_v1_desc:'PVC : fabrication ~2 semaines · Aluminium : fabrication 6–8 semaines. Capacité pour des chantiers avec des dizaines à des centaines d\'ouvertures. Livraison directe sur chantier incluse.',
+  b2b_v2_title:'Contrat et documentation',b2b_v2_desc:'Proposition détaillée par ouverture avec spécifications techniques, certificats de performance et documentation pour le permis. Fabricant polonais certifié.',
+  b2b_v3_title:'Pose clé en main',b2b_v3_desc:'Équipe de pose propre pour la pose, la dépose et les finitions. Évacuation des gravats incluse. Coordination directe avec le chef de chantier.',
+  b2b_cta_eyebrow:'Devis de chantier',b2b_cta_title:'Envoyer le projet',b2b_cta_desc:'Envoyez-nous votre projet (PDF, plan ou liste des ouvertures). Nous préparons un devis détaillé sans frais ni engagement.',
+  b2b_cta_btn:'Demander un devis de chantier',b2b_wa:'WhatsApp — envoyer le projet',b2b_obra_note:'Référence de chantier réel disponible sur demande.',
+  proof_eyebrow:'Chantiers réalisés',proof_title:'Avant et après',proof_lead:'Remplacement réel de fenêtres — photos de chantier, matériaux utilisés et nombre d\'ouvertures posées.',
+  proof_t1_title:'Garantie de pose',
+  proof_t2_title:'Fabriqué en Pologne',proof_t2_desc:'Production dans une usine européenne certifiée — contrôle qualité avant expédition au Portugal.',
+  proof_t3_title:'Avis clients',
+  faq_eyebrow:'Combien ça coûte ?',faq_title:'Combien coûte le remplacement de fenêtres ?',faq_lead:'Le prix dépend de plusieurs facteurs. Sans visite sur site, il n\'est pas possible de donner un prix définitif — mais nous pouvons expliquer ce qui influence le devis.',
+  preco_1_title:'Nombre et taille des ouvertures',preco_1_desc:'Une maison avec 10–15 fenêtres et 1–2 portes est le projet le plus courant. Les grandes ouvertures (levant-coulissant, panoramique) coûtent plus cher par unité.',
+  preco_2_title:'Matériau choisi',preco_2_desc:'Le PVC est l\'option la plus économique. L\'aluminium à rupture de pont thermique est 30–60% plus cher. Le bois massif est le plus coûteux mais dure le plus longtemps.',
+  preco_3_title:'Vitrage',preco_3_desc:'Double vitrage standard, contrôle solaire (sud/ouest Algarve) ou triple vitrage pour des performances maximales — chaque upgrade influe sur le prix final.',
+  preco_4_title:'Accès et finitions',preco_4_desc:'Échafaudage, ébrasements profonds ou finitions spéciales (RAL spécifique, anodisation) affectent le coût de pose.',
+  faq_q1:'Quels sont les délais de livraison et de pose ?',faq_a1:'PVC : ~3 semaines (2 fabrication + 1 transport). Aluminium : ~2,5 mois (6–8 semaines fabrication + 2–4 semaines transport). Pose sur site : 2–3 jours pour une maison typique. Les fournisseurs locaux portugais prennent typiquement 3–6 mois.',
+  faq_q2:'La dépose et l\'évacuation des gravats sont-elles incluses ?',faq_a2:'Oui. Le service clé en main comprend : démontage et évacuation des anciens châssis, fourniture et pose des nouvelles fenêtres, finition des ébrasements, étanchéité et évacuation de tous les déchets. Sans frais supplémentaires.',
+  faq_q3:'Pouvez-vous donner une estimation par WhatsApp sans visite ?',faq_a3:'Oui — envoyez des photos de vos fenêtres existantes avec les dimensions approximatives via WhatsApp (+351 936 800 000). Nous donnons une estimation non contractuelle en 1–2 jours ouvrés. Une visite de métrage est nécessaire pour un devis ferme.',
+  faq_q4:'Quel vitrage choisir pour l\'Algarve ?',faq_a4:'Pour les fenêtres orientées sud et ouest : vitrage à contrôle solaire low-e (facteur solaire ~0,35) réduit significativement la surchauffe estivale. Pour les fenêtres nord : double vitrage standard 6+16+6 argon suffisant. Triple vitrage disponible pour des performances énergétiques maximales.',
+  faq_q5:'Intervenez-vous dans tout le Portugal ?',faq_a5:'Oui. Pose sur tout le territoire national — Algarve, Lisbonne, Porto, Centro, Alentejo et îles. Nous coordonnons la visite de métrage quelle que soit la localisation. Fourniture sans pose disponible en Allemagne et en Espagne.',
+  faq_q6:'Qu\'est-ce qu\'une fenêtre aluminium à rupture de pont thermique ?',faq_a6:'Un châssis aluminium à rupture de pont thermique comporte une barrière en polyamide à faible conductivité entre les sections intérieure et extérieure, réduisant drastiquement le transfert de chaleur. Il atteint des valeurs Uw de 1,0–1,4 W/m²K, conformes à l\'exigence REH portugaise (≤ 1,26 W/m²K).',
+  faq_q7:'Quel matériau pour la côte algarvienne ?',faq_a7:'L\'aluminium thermolaqué ou anodisé est le choix le plus populaire en bord de mer — imperméable à la corrosion par embruns, sans entretien, adapté à l\'architecture contemporaine. Le PVC haute qualité est aussi résistant à la corrosion. Le bois convient aux maisons traditionnelles ou patrimoniales.',
+  faq_q8:'Comment demander une prise de mesures gratuite ?',faq_a8:'Appelez le +351 308 800 687, envoyez un WhatsApp au +351 936 800 000 (photos bienvenues pour une estimation préalable), ou remplissez le formulaire sur aira-ai.net/windows. Prise de mesures et devis gratuits et sans engagement.',
+  f_object_type_label:'Type de bien',
+  f_ot_apt:'Appartement',f_ot_house:'Maison',f_ot_new:'Construction neuve / chantier',f_ot_com:'Commercial',
+  f_qty_range_label:'Nombre de fenêtres et portes',
+  f_timeline_label:'Quand en avez-vous besoin ?',
+  f_tl_now:'Ce mois-ci',f_tl_soon:'1–3 mois',f_tl_info:'Je consulte juste les prix'
 }
 };
 
@@ -935,6 +1341,12 @@ function setLang(lang){
   });
   const wa = document.getElementById('wa-link');
   if(wa) wa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT[lang] || WA_TEXT.pt);
+  const wab2b = document.getElementById('wa-b2b-link');
+  if(wab2b) wab2b.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent((WA_TEXT[lang]||WA_TEXT.pt).replace('janelas e portas','obra — quero enviar o projeto'));
+  document.querySelectorAll('[data-i18n-ps]').forEach(el=>{
+    const key = el.dataset.i18nPs;
+    if(t[key] !== undefined) el.textContent = t[key];
+  });
   document.documentElement.lang = lang;
 }
 
@@ -957,11 +1369,15 @@ document.getElementById('windowsForm').addEventListener('submit', function(e){
   const f = e.target, st = document.getElementById('formStatus'), btn = f.querySelector('.form-submit');
   const t = T[currentLang];
   const products = Array.from(f.querySelectorAll('input[name="products"]:checked')).map(i=>i.value);
+  const getRadio = (name) => { const el = f.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; };
   const data = {
     name: f.name.value.trim(),
     phone: f.phone.value.trim(),
     email: f.email.value.trim(),
     location: f.location.value.trim(),
+    object_type: getRadio('object_type'),
+    qty_range: getRadio('qty_range'),
+    timeline: getRadio('timeline'),
     products: products,
     material: f.material.value,
     qty: f.qty.value.trim(),
@@ -979,6 +1395,7 @@ document.getElementById('windowsForm').addEventListener('submit', function(e){
   const done = (ok) => {
     clearTimeout(timer);
     if(ok) window.airaPixelLead();
+    window.dataLayer.push({event:'Lead',lead_source:'form_windows'});
     st.className = 'form-status ok';
     st.innerHTML = t.form_ok.replace('info@aira-ai.net','<a href="mailto:info@aira-ai.net?subject=Aira%20Windows">info@aira-ai.net</a>');
     f.reset(); btn.disabled = false;
@@ -987,6 +1404,44 @@ document.getElementById('windowsForm').addEventListener('submit', function(e){
     method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify(data), signal: ctrl.signal
   }).then(r => done(r.ok)).catch(() => done(false));
+  /* TODO_ARSENIY — Meta Conversions API (server-side Lead event)
+     When ready, the n8n webhook at LEADS_WEBHOOK should forward Lead events to:
+     POST https://graph.facebook.com/v19.0/{PIXEL_ID}/events
+     Body: { data: [{ event_name:'Lead', event_time:<unix>, user_data:{em:<hash>, ph:<hash>}, action_source:'website' }], access_token:'<CAPI_TOKEN>' }
+     See: https://developers.facebook.com/docs/marketing-api/conversions-api
+     Requires: add CAPI_TOKEN and pixel_id to n8n env, add branch in Lead webhook workflow.
+     Do NOT activate until GTM+Pixel are tested and deduplication_id is wired up.
+  */
+});
+
+// GTM dataLayer events
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({event:'page_view',page_title:document.title,page_path:'/windows'});
+
+// form_start on first interaction
+(function(){
+  var fired = false;
+  document.getElementById('windowsForm').addEventListener('input', function(){
+    if(fired) return; fired = true;
+    window.dataLayer.push({event:'form_start',form_id:'windowsForm'});
+  }, {once:false});
+})();
+
+// phone_click and wa_click
+document.addEventListener('click', function(ev){
+  var a = ev.target.closest ? ev.target.closest('a') : null;
+  if(!a) return;
+  if(a.href && a.href.indexOf('tel:') === 0) window.dataLayer.push({event:'phone_click'});
+  if(a.href && a.href.indexOf('wa.me') !== -1) window.dataLayer.push({event:'wa_click'});
+});
+
+// FAQ accordion
+document.getElementById('faq-list').addEventListener('click', function(ev){
+  var btn = ev.target.closest('.faq-q');
+  if(!btn) return;
+  var expanded = btn.getAttribute('aria-expanded') === 'true';
+  document.querySelectorAll('.faq-q').forEach(function(b){ b.setAttribute('aria-expanded','false'); b.nextElementSibling.classList.remove('open'); });
+  if(!expanded){ btn.setAttribute('aria-expanded','true'); btn.nextElementSibling.classList.add('open'); }
 });
 
 setLang('pt');
