@@ -149,6 +149,41 @@ header{position:sticky;top:0;z-index:30;background:var(--bg2);border-bottom:1px 
 .bd-trow .bd-tdl{margin-left:auto;font-size:.68rem;color:var(--dim);white-space:nowrap}
 .bd-trow .bd-tdl.ov{color:var(--bad)}
 .bd-trow.done .bd-nm{text-decoration:line-through;opacity:.55}
+/* Nokia hub tasks (17.12.2026) */
+.hnt{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--brd);font-size:.86rem;cursor:pointer}
+.hnt:last-child{border-bottom:none}
+.hnt:active{background:rgba(255,255,255,.04);border-radius:6px}
+.hnt.green .htnm,.hnt.green .htdl{color:var(--ok)}
+.hnt.yellow .htnm,.hnt.yellow .htdl{color:var(--warn)}
+.hnt.red .htnm,.hnt.red .htdl{color:var(--bad)}
+.htnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.htdl{font-size:.72rem;white-space:nowrap;flex-shrink:0;color:var(--dim)}
+.hdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.hnt.green .hdot{background:var(--ok)}.hnt.yellow .hdot{background:var(--warn)}.hnt.red .hdot{background:var(--bad)}.hdot{background:var(--dim)}
+/* Hub card overlay */
+#hcov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;display:none;align-items:flex-end}
+#hcov.on{display:flex}
+#hcv{background:#0d1420;border-radius:14px 14px 0 0;width:100%;max-height:88vh;display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+#hcov.on #hcv{transform:translateY(0)}
+#hch{display:flex;align-items:center;padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,.08);flex:0 0 auto}
+#hct{flex:1;font-size:1.1rem;font-weight:600;color:var(--teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+#hcx{background:rgba(255,255,255,.1);border:none;color:var(--txt);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:.9rem;flex:0 0 auto;margin-left:12px}
+#hcb{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 24px;font-size:.9rem;line-height:1.55;color:var(--txt)}
+.hcs{margin-top:12px}.hcst{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-bottom:4px}
+.hcr{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem;color:var(--dim);margin-top:6px}.hcr b{color:var(--txt);font-weight:400}
+.hci{padding:8px 0;border-bottom:1px solid var(--brd);cursor:pointer;font-size:.86rem}
+.hci:active{background:rgba(255,255,255,.04);border-radius:4px}
+.hcsk{background:linear-gradient(90deg,#132339 25%,#1a2f47 50%,#132339 75%);background-size:200%;
+  animation:hsk 1.4s infinite;border-radius:6px;height:1.3em;margin:6px 0}
+@keyframes hsk{0%{background-position:200%}100%{background-position:-200%}}
+.hcer{color:var(--bad);padding:12px 0}
+/* hub sys rows */
+.hsr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--brd);font-size:.85rem;cursor:pointer}
+.hsr:last-child{border-bottom:none}
+.hsr:active{background:rgba(255,255,255,.04);border-radius:4px}
+.hsr .hsrn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hsr .hsri{font-size:.72rem;color:var(--dim);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -179,6 +214,14 @@ header{position:sticky;top:0;z-index:30;background:var(--bg2);border-bottom:1px 
     <div class="tile" id="t-cl"><div class="tlabel">Клиенты</div><div class="tval">—</div><div class="tsub">живых агентов</div></div>
     <div class="tile" id="t-ld"><div class="tlabel">Лиды сегодня</div><div class="tval">—</div><div class="tsub">все регионы</div></div>
     <div class="tile" id="t-ov"><div class="tlabel">Просрочено</div><div class="tval">—</div><div class="tsub">задач Notion</div></div>
+  </div>
+  <div class="card" id="hub-tasks-card">
+    <div class="ctitle">📋 Задачи на сегодня</div>
+    <div id="hub-tasks"><div class="load">Загрузка…</div></div>
+  </div>
+  <div class="card" id="hub-sys-card">
+    <div class="ctitle">⚙️ Системы</div>
+    <div id="hub-sys-rows"><div class="load">Загрузка…</div></div>
   </div>
   <div class="card">
     <div class="ctitle">🔥 Горит сегодня</div>
@@ -317,6 +360,10 @@ header{position:sticky;top:0;z-index:30;background:var(--bg2);border-bottom:1px 
 
 <!-- SYSTEM -->
 <div class="pane" id="pn-system">
+  <div class="card">
+    <div class="ctitle">📡 Мониторинг сервисов</div>
+    <div id="hub-sys-panel"><div class="load">Загрузка…</div></div>
+  </div>
   <div class="card">
     <div class="ctitle">🐳 Docker контейнеры</div>
     <div id="docker"><div class="load">Загрузка…</div></div>
@@ -1018,6 +1065,129 @@ function renderLifeTab(){
     </div>`).join(''):'<div style="color:var(--ok);font-size:.85rem;padding:4px 0">Просроченных нет</div>';
 }
 
+// ===== NOKIA HUB (17.12.2026) =====
+let ND = null;
+async function loadNokia(){
+  try{
+    const r = await fetch('/dashboard/api/nokia-now');
+    if(!r.ok) throw new Error('nokia-now HTTP '+r.status);
+    ND = await r.json();
+    renderHubTasks(ND);
+    renderHubSystems(ND);
+  }catch(e){
+    const msg = '<div class="errm">Не загрузилось: '+esc(String(e))+'</div>';
+    if($('hub-tasks')) $('hub-tasks').innerHTML = msg;
+    if($('hub-sys-rows')) $('hub-sys-rows').innerHTML = msg;
+    if($('hub-sys-panel')) $('hub-sys-panel').innerHTML = msg;
+  }
+}
+function renderHubTasks(d){
+  const el = $('hub-tasks'); if(!el) return;
+  if(!d||!d.tasks){el.innerHTML='<div class="load">Нет данных</div>';return;}
+  const t = typeof d.tasks==='object'&&!Array.isArray(d.tasks) ? d.tasks : {items:[],overflow:0,extra:0};
+  const items = t.items||[], ov = t.overflow||0, ex = t.extra||0;
+  let h = items.map(x=>{
+    const cls=x.color||'';
+    return '<div class="hnt '+cls+'" data-t="task" data-i="'+esc(x.id||'')+'" data-n="'+esc(x.name||'')+'" onclick="hTap(this)">'+
+      '<span class="hdot"></span><span class="htnm">'+esc(x.name)+'</span><span class="htdl">'+esc(x.label||'')+'</span></div>';
+  }).join('');
+  if(!items.length&&!ov&&!ex) h='<div style="color:var(--ok);font-size:.85rem;padding:4px 0">Задач на сегодня нет</div>';
+  if(ov>0) h+='<div class="hnt" data-t="tasks_all" data-i="" data-n="Задачи на сегодня" onclick="hTap(this)"><span class="hdot"></span><span class="htnm">+ ещё '+ov+' на сегодня</span></div>';
+  if(ex>0) h+='<div class="hnt" data-t="tasks_all" data-i="" data-n="Все активные задачи" onclick="hTap(this)"><span class="hdot"></span><span class="htnm">ещё '+ex+'</span></div>';
+  el.innerHTML=h;
+}
+function renderHubSystems(d){
+  const sys = d&&d.systems;
+  ['hub-sys-rows','hub-sys-panel'].forEach(id=>{
+    const el=$('hub-sys-panel'===id?'hub-sys-panel':'hub-sys-rows'); // try both ids
+    const target = $(id);
+    if(!target) return;
+    if(!sys||!sys.rows){target.innerHTML='<div class="load">Нет данных</div>';return;}
+    const ic={ok:'✅',warn:'⚠️',bad:'❌'};
+    target.innerHTML=sys.rows.map(r=>'<div class="hsr" data-t="system" data-i="'+esc(r.k)+'" data-n="'+esc(r.k)+'" onclick="hTap(this)">'+
+      '<span>'+( ic[r.s]||'▫️')+'</span>'+
+      '<span class="hsrn">'+esc(r.k)+'</span>'+
+      '<span class="hsri">'+esc(r.info||'')+'</span></div>').join('');
+  });
+}
+
+// === CARD ===
+let _hcTmr=null,_hcSwY=null;
+function hTap(el){hOpen(el.dataset.n||'',el.dataset.t||'',el.dataset.i||'');}
+function hOpen(title,type,id){
+  $('hct').textContent=title;
+  $('hcb').innerHTML='<div class="hcsk"></div><div class="hcsk" style="width:70%"></div><div class="hcsk" style="width:85%"></div>';
+  $('hcov').classList.add('on');
+  if(_hcTmr)clearTimeout(_hcTmr);_hcTmr=setTimeout(hClose,180000);
+  fetch('/dashboard/api/nokia-detail?type='+encodeURIComponent(type)+'&id='+encodeURIComponent(id||''),{cache:'no-store'})
+    .then(r=>r.ok?r.json():Promise.reject('HTTP '+r.status))
+    .then(d=>hRender(d,type))
+    .catch(e=>{$('hcb').innerHTML='<div class="hcer">Не загрузилось: '+esc(String(e))+'<br><small style="color:var(--dim)">нажми ещё раз</small></div>';});
+}
+function hClose(){$('hcov').classList.remove('on');if(_hcTmr){clearTimeout(_hcTmr);_hcTmr=null;}}
+function hRender(d,type){
+  const bd=$('hcb');
+  if(d&&d.error){bd.innerHTML='<div class="hcer">'+esc(d.error)+'</div>';return;}
+  const sec=(t,v)=>v?'<div class="hcs"><div class="hcst">'+esc(t)+'</div><div>'+esc(v).replace(/\n/g,'<br>')+'</div></div>':'';
+  const badge=(l,v)=>v?'<span><b>'+esc(v)+'</b> '+esc(l)+'</span>':'';
+  let h='';
+  if(type==='task'){
+    if(d.deadline||d.area||d.priority)h+='<div class="hcr">'+badge('срок',d.deadline)+' '+badge('направление',d.area)+' '+badge('приоритет',d.priority?'P'+d.priority:'')+' </div>';
+    if(d.blocked_by)h+='<div class="hcr" style="color:var(--bad)">⛔ Заблокировано: <b>'+esc(d.blocked_by)+'</b></div>';
+    for(const[k,v]of Object.entries(d.sections||{}))h+=sec(k,v);
+    if(d.next_action)h+=sec('Next Action',d.next_action);
+    if(d.other)h+=sec('Дополнительно',d.other);
+    if(!h)h='<div class="hcr">Нет дополнительного описания</div>';
+  }else if(type==='tasks_all'){
+    const gr=(label,arr)=>arr&&arr.length?'<div class="hcs"><div class="hcst">'+esc(label)+'</div>'+
+      arr.map(t=>'<div class="hci" data-t="task" data-i="'+esc(t.id)+'" data-n="'+esc(t.name)+'" onclick="hTap(this)">'+esc(t.name)+(t.area?'<small style="color:var(--dim)"> · '+esc(t.area)+'</small>':'')+(t.deadline?'<small style="color:var(--dim)"> · '+esc(t.deadline)+'</small>':'')+'</div>').join('')+'</div>':'';
+    h+=gr('⛔ Просрочено',d.overdue)+gr('Без срока',d.no_deadline)+gr('Будущие',d.future);
+    if(!h)h='<div class="hcr">Нет активных задач</div>';
+  }else if(type==='leads_today'){
+    if(!d.leads||!d.leads.length)h='<div class="hcr">Лидов сегодня нет</div>';
+    else{h='<div class="hcr"><b>'+d.leads.length+'</b> лидов сегодня</div>';
+      h+=d.leads.map(l=>'<div class="hci" data-t="lead" data-i="'+esc(String(l.id))+'" data-n="'+esc((l.first_line||l.group||'').substring(0,40))+'" onclick="hTap(this)"><div>'+esc(l.time||'')+(l.group?' · <b>'+esc(l.group)+'</b>':'')+(l.zone?' · '+esc(l.zone):'')+'</div><div style="color:var(--dim)">'+esc(l.first_line||l.summary||'')+'</div></div>').join('');}
+  }else if(type==='lead'){
+    if(d.author)h+='<div class="hcr">'+badge('автор',d.author)+' '+badge('группа',d.group)+' '+badge('зона',d.zone)+'</div>';
+    if(d.contact)h+='<div class="hcr" style="color:var(--ok)">📞 '+esc(d.contact)+'</div>';
+    if(d.service||d.location||d.price)h+='<div class="hcr">'+badge('услуга',d.service)+' '+badge('место',d.location)+' '+badge('цена',d.price)+'</div>';
+    if(d.translation&&d.translation!==d.original)h+=sec('Перевод',d.translation);
+    h+=sec('Оригинал',d.original);
+    if(d.post_url)h+='<div class="hcr"><a href="'+esc(d.post_url)+'" style="color:var(--teal)" target="_blank">Открыть пост ↗</a></div>';
+  }else if(type==='klopik'){
+    if(d.pending&&d.pending.length)h+='<div class="hcs"><div class="hcst">⚠️ Ждут решения</div>'+d.pending.map(p=>'<div class="hci">'+esc(p.time||'')+' · '+esc(p.urgency||'')+'<br>'+esc(p.question||'')+'</div>').join('')+'</div>';
+    if(d.tasks&&d.tasks.length)h+='<div class="hcs"><div class="hcst">Задачи</div>'+d.tasks.map(t=>'<div>'+esc(t.status)+' · '+esc(t.title||'')+'</div>').join('')+'</div>';
+    if(d.messages&&d.messages.length)h+='<div class="hcs"><div class="hcst">Последние сообщения</div>'+d.messages.slice(0,5).map(m=>'<div class="hci"><span style="color:var(--dim)">'+esc(m.time)+' · '+esc(m.role)+'</span><br>'+esc(m.text)+'</div>').join('')+'</div>';
+    if(!h)h='<div class="hcr">Нет данных</div>';
+  }else if(type==='finance'){
+    h='<div class="hcr">День <b>'+esc(String(d.day_n))+'</b> из '+esc(String(d.day_total))+' · <b>'+esc(String(d.total_entries))+'</b> записей</div>';
+    if(d.entries&&d.entries.length)h+='<div class="hcs"><div class="hcst">Последние 10</div>'+d.entries.map(e=>'<div class="hci"><span style="color:var(--dim)">'+esc(e.time)+' · '+esc(e.kind)+'</span><br>'+esc(e.text)+'</div>').join('')+'</div>';
+  }else if(type==='system'){
+    const ic2={ok:'✅',warn:'⚠️',bad:'❌'}[d.status]||'▫️';
+    h='<div class="hcr">'+ic2+' <b>'+esc(d.info||'')+'</b></div>';
+    if(d.explanation)h+='<div class="hcs"><div>'+esc(d.explanation)+'</div></div>';
+    if(d.n8n_errors&&d.n8n_errors.length)h+='<div class="hcs"><div class="hcst">Упавшие воркфлоу</div>'+d.n8n_errors.map(e=>'<div class="hci"><div>'+esc(e.name||'')+' · '+esc(e.time||'')+'</div><div style="color:var(--dim);font-size:.8em">'+esc((e.error||'').substring(0,300))+'</div></div>').join('')+'</div>';
+  }else if(type==='calls'){
+    const calls=d.calls||[];
+    if(!calls.length)h='<div class="hcr">Нет последних звонков</div>';
+    else h=calls.map(c=>'<div class="hci"><div><b>'+esc(c.agent)+'</b> · '+esc(c.time)+' · '+esc(c.status)+(c.duration_sec?' · '+Math.round(c.duration_sec/60)+'м':'')+'</div>'+(c.summary?'<div style="color:var(--dim)">'+esc(c.summary)+'</div>':'')+' </div>').join('');
+  }else{
+    h='<pre style="font-size:.7em;color:var(--dim)">'+esc(JSON.stringify(d,null,2).substring(0,2000))+'</pre>';
+  }
+  bd.innerHTML=h;
+  if(_hcTmr)clearTimeout(_hcTmr);_hcTmr=setTimeout(hClose,180000);
+}
+$('hcov').addEventListener('click',e=>{if(e.target===$('hcov'))hClose();});
+$('hcv').addEventListener('touchstart',e=>{_hcSwY=e.touches[0].clientY;},{passive:true});
+$('hcv').addEventListener('touchend',e=>{if(_hcSwY!==null&&e.changedTouches[0].clientY-_hcSwY>60)hClose();_hcSwY=null;},{passive:true});
+loadNokia();
+setInterval(loadNokia, 5*60*1000);
+// ===== /NOKIA HUB =====
+
 </script>
+<div id="hcov"><div id="hcv">
+  <div id="hch"><div id="hct"></div><button id="hcx" onclick="hClose()">✕</button></div>
+  <div id="hcb"></div>
+</div></div>
 </body>
 </html>
